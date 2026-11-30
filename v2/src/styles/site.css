@@ -1,7 +1,7 @@
-@import '../color.css';
+@import '@cec-palette';
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap');
 
-/* Shared foundations; the palette is defined in src/color.css. */
+/* Shared foundations; CEC_PALETTE selects color.css or colors2.css via Vite. */
 
 body {
   margin: 0;

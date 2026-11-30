@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { publicContent } from '../../services/publicContent';
+import DemoMegaMenu from './DemoMegaMenu';
 import MegaMenuContent from './MegaMenuContent';
 import styles from './SiteHeader.module.css';
-const groups = ['Services', 'Projects', 'Insights', 'About CEC'] as const;
+const groups = ['Services', 'Projects', 'Insights', 'About CEC', 'Demo'] as const;
 type Menu = (typeof groups)[number];
 
 export default function SiteHeader() {
@@ -15,7 +16,7 @@ export default function SiteHeader() {
   useEffect(() => {
     setMenuOpen(false);
     setActiveMenu(null);
-  }, [location.pathname, location.search]);
+  }, [location.key]);
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -44,7 +45,12 @@ export default function SiteHeader() {
         }}
       >
         <div className="cec-container cec-header-inner">
-          <Link className="cec-brand cec-brand--trapezoid" to="/" aria-label="CEC Nepal home">
+          <Link
+            className="cec-brand cec-brand--trapezoid"
+            to="/"
+            reloadDocument
+            aria-label="CEC Nepal home"
+          >
             <img src={publicContent.company.assets.logoUrl} alt="" width="48" height="48" />
             <span>
               <strong>
@@ -73,27 +79,42 @@ export default function SiteHeader() {
             aria-label="Main navigation"
           >
             {groups.map((group) => (
-              <button
-                key={group}
-                className="cec-nav-trigger"
-                type="button"
-                aria-expanded={activeMenu === group}
-                aria-controls="cec-mega-panel"
-                onClick={(event) => {
-                  trigger.current = event.currentTarget;
-                  setActiveMenu(activeMenu === group ? null : group);
-                }}
-              >
-                {group}
-                <span aria-hidden="true">⌄</span>
-              </button>
+              <Fragment key={group}>
+                <button
+                  className="cec-nav-trigger"
+                  type="button"
+                  aria-expanded={activeMenu === group}
+                  aria-controls={group === 'Demo' ? 'cec-demo-panel' : 'cec-mega-panel'}
+                  onClick={(event) => {
+                    trigger.current = event.currentTarget;
+                    setActiveMenu(activeMenu === group ? null : group);
+                  }}
+                >
+                  {group}
+                  <span aria-hidden="true">⌄</span>
+                </button>
+                {group === 'Demo' && activeMenu === 'Demo' && (
+                  <div
+                    id="cec-demo-panel"
+                    className={'cec-mega-panel ' + styles.demoPanel}
+                    aria-label="Demo navigation"
+                  >
+                    <DemoMegaMenu
+                      onClose={() => {
+                        setActiveMenu(null);
+                        trigger.current?.focus();
+                      }}
+                    />
+                  </div>
+                )}
+              </Fragment>
             ))}
             <Link className="cec-button cec-nav-button" to="/contact">
               Contact us
             </Link>
           </nav>
         </div>
-        {activeMenu && (
+        {activeMenu && activeMenu !== 'Demo' && (
           <div
             id="cec-mega-panel"
             className="cec-mega-panel"

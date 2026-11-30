@@ -1,0 +1,126 @@
+.cec-home .primary-nav { display: flex; align-items: center; gap: clamp(.3rem, 1vw, 1.25rem); min-height: var(--nav-height); }
+.cec-home .nav-trigger, .cec-home .nav-close, .cec-home .mega-controls button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.cec-home .nav-trigger {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  min-height: 2.75rem;
+  padding: .55rem .45rem;
+  border-radius: .375rem;
+  font-size: .9375rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.cec-home :is(.nav-trigger, .menu-toggle) { touch-action: manipulation; }
+.cec-home .nav-trigger[aria-expanded="true"] {
+  background: #ffffff20;
+}
+.cec-home .nav-chevron-circle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.5rem;
+  aspect-ratio: 1;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: #ffffff18;
+}
+.cec-home .nav-trigger:is(:hover, :focus-visible, [aria-expanded="true"]) .nav-chevron-circle {
+  background: #ffffff30;
+}
+.cec-home .nav-chevron {
+  filter: brightness(0) invert(1);
+}
+.cec-home .nav-trigger[aria-expanded="true"] .nav-chevron {
+  transform: rotate(180deg);
+}
+.cec-home .primary-nav .nav-contact {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: .375rem;
+  white-space: nowrap;
+  background: var(--nav-highlight);
+  color: var(--cec-color-brand);
+}
+.cec-home .site-header :is(.nav-trigger, .menu-toggle):focus-visible { outline-color: white; }
+.cec-home .nav-panel {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  max-height: calc(100dvh - var(--brand-height));
+  overflow: auto;
+  border-top: 4px solid var(--nav-highlight);
+  background: var(--nav-surface);
+  color: var(--cec-color-brand);
+  border-bottom: 1px solid var(--cec-border-default);
+}
+.cec-home .nav-close:hover { text-decoration: underline; }
+.cec-home .nav-backdrop { position: fixed; inset: 0; z-index: 29; padding: 0; border: 0; background: #061d2866; }
+.cec-home .mega-layout { display: grid; grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr); gap: 2rem; padding-block: 1.5rem; }
+.cec-home .mega-controls { display: grid; align-content: start; gap: .5rem; padding-right: 1rem; border-right: 1px solid var(--cec-border-default); }
+.cec-home .mega-controls button { padding: .625rem; text-align: start; }
+.cec-home .mega-controls button[aria-pressed="true"] { background: var(--nav-highlight); }
+.cec-home .mega-controls a, .cec-home .mega-mobile > a { padding: .625rem; text-underline-offset: .2em; }
+.cec-home .mega-category > p { margin-bottom: .75rem; color: var(--cec-text-muted); }
+.cec-home .mega-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.cec-home .mega-cards a { display: flex; align-items: center; gap: .75rem; height: 100%; padding: .75rem; border: 1px solid var(--cec-border-default); background: white; text-decoration: none; }
+.cec-home .mega-cards a:hover { border-color: var(--cec-focus-site); }
+.cec-home .mega-cards img { flex: none; width: 4rem; height: 3rem; object-fit: cover; }
+.cec-home .mega-cards small { display: block; margin-top: .25rem; color: var(--cec-text-muted); }
+.cec-home .mega-mobile { display: none; }
+
+@media (max-width: 850px) {
+  .cec-home .site-header .menu-toggle {
+    min-height: var(--nav-height);
+    padding: 0 .25rem;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: .875rem;
+    cursor: pointer;
+  }
+  .cec-home .primary-nav {
+    flex-direction: column;
+    align-items: stretch;
+    width: calc(100% + 2.5rem);
+    margin-inline: -1.25rem;
+    padding: .75rem 1.25rem 1.25rem;
+    gap: .5rem;
+    background: var(--cec-background-navbar);
+  }
+  .cec-home .nav-trigger { justify-content: space-between; width: 100%; padding-inline: .75rem; }
+  .cec-home .nav-panel { position: static; max-height: none; }
+  .cec-home .mega-layout { display: none; }
+  .cec-home .mega-mobile { display: block; padding: .5rem 1rem; }
+  .cec-home .mega-mobile summary { padding-block: .65rem; cursor: pointer; font-weight: 700; }
+  .cec-home .mega-mobile details + details { border-top: 1px solid var(--cec-border-default); }
+  .cec-home .mega-mobile ul { display: grid; gap: .25rem; margin-block: 0 .5rem; padding-inline-start: 1.25rem; }
+  .cec-home .mega-mobile a { display: block; padding-block: .35rem; }
+}
+
+.cec-home .menu-toggle { cursor: pointer; }
+
+.cec-home :is(.nav-trigger, .site-header .menu-toggle):is(:hover, :focus-visible) {
+  background: white;
+  color: var(--cec-background-navbar);
+}
+.cec-home .nav-trigger:is(:hover, :focus-visible) .nav-chevron-circle {
+  border-color: currentColor;
+  background: transparent;
+}
+.cec-home .nav-trigger:is(:hover, :focus-visible) .nav-chevron { filter: brightness(0); }
+.cec-home .primary-nav .nav-contact:is(:hover, :focus-visible),
+.cec-home .mega-controls button[aria-pressed="true"]:is(:hover, :focus-visible) {
+  background: var(--cec-color-brand);
+  color: var(--nav-highlight);
+}
+.cec-home :is(.nav-close, .mega-controls button, .mega-mobile summary):is(:hover, :focus-visible) {
+  background: var(--cec-color-brand);
+  color: var(--nav-surface);
+}

@@ -1,0 +1,84 @@
+.cec-home .skip-link {
+  position: fixed;
+  inset: .5rem auto auto 1rem;
+  z-index: 31;
+  padding: .6rem 1rem;
+  transform: translateY(-180%);
+  background: white;
+}
+.cec-home .skip-link:focus { transform: none; }
+/* The navigation markup and styles can move together into an Angular header. */
+.cec-home .site-header {
+  --nav-highlight: #dce8f0;
+  --nav-surface: #f6f7f8;
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  color: white;
+}
+.cec-home .site-header.is-scrolled,
+.cec-home .site-header:has(.menu-toggle[aria-expanded="true"]) {
+  background: linear-gradient(var(--cec-background-navbar) var(--nav-height), transparent var(--nav-height));
+}
+.cec-home .header-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  min-height: var(--brand-height);
+  margin-inline: 2rem;
+}
+.cec-home .brand {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: var(--brand-height);
+  padding-right: 2rem;
+  flex-shrink: 0;
+  color: var(--cec-color-brand);
+  text-decoration: none;
+  line-height: 1;
+}
+.cec-home .brand::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -1.75rem 0 -2rem;
+  background: white;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 2.75rem) 100%, 0 100%);
+}
+.cec-home .brand img {
+  width: calc(var(--brand-height) - .5rem);
+  height: calc(var(--brand-height) - .5rem);
+  transform: scale(1.9);
+}
+.cec-home .brand img {
+  flex-shrink: 0;
+  object-fit: contain;
+  object-position: center;
+}
+.cec-home .brand strong { display: block; font-size: 1.75rem; letter-spacing: -.045em; }
+.cec-home .brand strong span { font-size: .82em; }
+.cec-home .brand small { display: block; margin-top: .5rem; font-size: .625rem; letter-spacing: .18em; }
+
+@media (max-width: 850px) {
+  .cec-home { --brand-height: 5.5rem; --nav-height: 3.825rem; }
+  .cec-home .site-header { max-height: 100dvh; overflow: auto; }
+  .cec-home .header-layout { flex-wrap: wrap; gap: 0; margin-inline: 1.25rem; }
+  .cec-home .brand { gap: .5rem; padding-right: .75rem; }
+  .cec-home .brand::before { left: -1.25rem; }
+  .cec-home .brand strong { font-size: clamp(1.15rem, 4vw, 1.5rem); }
+  .cec-home .brand small { font-size: .55rem; letter-spacing: .08em; }
+}
+
+@media (max-width: 600px) {
+  .cec-home .brand img { width: 3.75rem; height: 4.75rem; }
+}
+
+@media (min-width: 1100px) {
+  /* Let the ticker receive clicks through the transparent part of the header. */
+  .cec-home .site-header { pointer-events: none; }
+  .cec-home .site-header :is(.brand, .primary-nav) { pointer-events: auto; }
+}

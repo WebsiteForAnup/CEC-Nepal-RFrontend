@@ -1,0 +1,99 @@
+@font-face {
+  font-family: "Lexend Deca";
+  src: url("../fonts/lexend-deca-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+/* Palette values come from the default v2 theme. The page root scopes the prototype. */
+.cec-home {
+  --cec-background-navbar: #126c3b;
+  --cec-background-default: #fff;
+  --cec-background-primary-subtle: #f0fdf4;
+  --cec-background-muted: #eaf0f4;
+  --cec-border-default: #d7e0e8;
+  --cec-color-brand: #233b5c;
+  --cec-color-brand-accent: #ff5d00;
+  --cec-text-default: #182b42;
+  --cec-text-muted: #526476;
+  --cec-focus-site: #215bca;
+  --cec-text-impact-generation: #89e8aa;
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --brand-height: 7rem;
+  --nav-height: 4.675rem;
+  margin: 0;
+  background: var(--cec-background-default);
+  color: var(--cec-text-default);
+  font: 1rem/1.6 "Lexend Deca", system-ui, sans-serif;
+}
+
+.cec-home *, .cec-home *::before, .cec-home *::after { box-sizing: border-box; }
+.cec-home img { display: block; max-width: 100%; }
+.cec-home a { color: inherit; }
+.cec-home :focus-visible { outline: 3px solid var(--cec-focus-site); outline-offset: 4px; }
+.cec-home :is(h1, h2, h3, p, dl, dd) { margin: 0; }
+.cec-home h2 { font-size: 2.5rem; font-weight: 600; line-height: 1.2; letter-spacing: -.025em; }
+.cec-home h3 { font-size: 1.37rem; line-height: 1.25; letter-spacing: -.025em; }
+.cec-home :is(main, .site-footer) p:not(.eyebrow, .project-copy p) { font-size: 1.125rem; font-weight: 300; line-height: 1.5; }
+.cec-home .wrap { width: min(80rem, calc(100% - var(--gutter) * 2)); margin-inline: auto; }
+.cec-home :is(main, section, article)[id] { scroll-margin-top: 7.5rem; }
+.cec-home .section { padding-block: clamp(3.5rem, 8vw, 7rem); }
+
+.cec-home .button, .cec-home .menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 3rem;
+  padding: .65rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: .25rem;
+  font: inherit;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.cec-home .button { font-size: 1.125rem; }
+.cec-home main .button { transition: background-color 160ms ease, color 160ms ease; }
+.cec-home .button--light { background: white; color: var(--cec-text-default); }
+.cec-home .button--outline, .cec-home .menu-toggle {
+  background: transparent;
+  color: var(--cec-background-navbar);
+  border-color: currentColor;
+}
+
+.cec-home .eyebrow {
+  margin-bottom: .85rem;
+  color: var(--cec-background-navbar);
+  font-size: .875rem;
+  font-weight: 750;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.cec-home .button--light:is(:hover, :focus-visible) {
+  border-color: white;
+  background: var(--cec-text-default);
+  color: white;
+}
+
+.cec-home .button--outline:is(:hover, :focus-visible) {
+  border-color: var(--cec-background-navbar);
+  background: var(--cec-background-navbar);
+  color: white;
+}
+
+.cec-home [hidden] { display: none !important; }
+
+@media (max-width: 700px) {
+  .cec-home main h2 { font-size: 1.25rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.cec-home) { scroll-behavior: smooth; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cec-home main .button { transition: none; }
+}

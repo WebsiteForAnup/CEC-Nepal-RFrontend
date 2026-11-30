@@ -1,0 +1,19 @@
+.cec-home .impact { padding-block: clamp(2.75rem, 6vw, 5.5rem); background: var(--cec-color-brand); color: white; }
+.cec-home .impact-layout { display: grid; grid-template-columns: 1fr 3fr; align-items: center; gap: 2rem; }
+.cec-home .impact-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.cec-home .impact-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: .5rem; border-left: 1px solid #ffffff55; padding-left: 1rem; }
+.cec-home .impact-stats dd { color: var(--cec-text-impact-generation); font-size: clamp(1.65rem, 4vw, 3.5rem); font-weight: 750; line-height: 1; letter-spacing: -.055em; }
+
+.cec-home .impact :focus-visible { outline-color: white; }
+
+@media (max-width: 900px) {
+  .cec-home .impact-layout { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 700px) {
+  .cec-home .impact-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 440px) {
+  .cec-home .impact-stats { grid-template-columns: 1fr; }
+}

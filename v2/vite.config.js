@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 
@@ -83,12 +83,22 @@ function b2ProxyPlugin() {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => {
+  const env = loadEnv(mode, __dirname, 'CEC_');
+  const palette = env.CEC_PALETTE || 'default';
+  if (!['default', 'colors2'].includes(palette)) {
+    throw new Error('CEC_PALETTE must be "default" or "colors2".');
+  }
+  return {
   root: path.resolve(__dirname),
   publicDir: path.resolve(__dirname, 'public'),
   envDir: path.resolve(__dirname),
   plugins: [react(), b2ProxyPlugin()],
-  resolve: { alias: { '@': path.resolve(__dirname, 'src') } },
+  resolve: { alias: {
+    '@cec-palette': path.resolve(__dirname, palette === 'colors2' ? 'src/colors2.css' : 'src/color.css'),
+    '@': path.resolve(__dirname, 'src'),
+  } },
   build: { outDir: path.resolve(__dirname, 'dist'), emptyOutDir: true },
   server: { port: 3001, open: true },
+  };
 });

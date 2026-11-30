@@ -1,0 +1,276 @@
+.cec-home .inner-page {
+  --page-line: #d8e6de;
+  --page-panel: #f1f7f3;
+  min-height: 62vh;
+}
+.cec-home .page-banner {
+  margin-block-start: calc(-1 * var(--brand-height));
+  padding-block: calc(var(--brand-height) + clamp(2rem, 6vw, 5rem))
+    clamp(3rem, 7vw, 6rem);
+  background: linear-gradient(120deg, #152b43, #1e4549);
+  color: white;
+}
+.cec-home .page-banner .eyebrow {
+  color: #9ee8b7;
+}
+.cec-home .page-banner h1 {
+  max-width: 20ch;
+  margin-block: 0.55rem 0.85rem;
+  font-size: clamp(2.25rem, 6vw, 4.6rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.07;
+  overflow-wrap: anywhere;
+}
+.cec-home .page-banner p {
+  max-width: 65ch;
+  color: #e0eeea;
+}
+.cec-home .page-banner :focus-visible {
+  outline-color: white;
+}
+.cec-home .page-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-block-end: 1.6rem;
+  color: #d7e9e1;
+}
+.cec-home .page-crumbs > :not(:first-child)::before {
+  content: "/";
+  margin-inline-end: 0.6rem;
+  text-decoration: none;
+  display: inline-block;
+}
+.cec-home .page-content {
+  padding-block: clamp(2rem, 6vw, 5rem) clamp(3rem, 8vw, 7rem);
+}
+.cec-home .page-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  background: var(--page-panel);
+  border: 1px solid var(--page-line);
+}
+.cec-home .page-filters label {
+  display: grid;
+  flex: 1 1 12rem;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+.cec-home .page-filters :is(input, select) {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid #8ca096;
+  border-radius: 0.3rem;
+  font: inherit;
+  font-weight: 400;
+  color: inherit;
+  background: white;
+}
+.cec-home .page-filters > a {
+  align-self: center;
+}
+.cec-home .page-results {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-block: 1.25rem;
+}
+.cec-home .directory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+.cec-home .directory-card {
+  border: 1px solid var(--page-line);
+  border-radius: 0.75rem 0.75rem 0.75rem 0;
+}
+.cec-home .directory-card > a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: inherit;
+  text-decoration: none;
+}
+.cec-home .directory-card a:is(:hover, :focus-visible) {
+  background: var(--page-panel);
+}
+.cec-home .directory-card a:is(:hover, :focus-visible) h2 {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.cec-home .directory-image {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 0.7rem 0.7rem 0 0;
+  background: var(--page-panel);
+}
+.cec-home .portrait-grid .directory-image {
+  aspect-ratio: 4 / 3;
+  object-position: center 25%;
+}
+.cec-home .directory-copy {
+  display: grid;
+  gap: 0.55rem;
+  padding: clamp(1rem, 2.2vw, 1.55rem);
+}
+.cec-home .directory-copy .eyebrow {
+  color: var(--cec-background-navbar);
+}
+.cec-home .directory-copy h2 {
+  font-size: clamp(1.2rem, 2.4vw, 1.55rem);
+}
+.cec-home .directory-copy :is(time, .directory-meta) {
+  color: var(--cec-text-muted);
+  font-size: 0.94rem;
+}
+.cec-home .detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(15rem, 1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+.cec-home .detail-copy {
+  display: grid;
+  gap: 1.4rem;
+  min-width: 0;
+}
+.cec-home .detail-copy .body-copy {
+  white-space: pre-line;
+}
+.cec-home .detail-copy > figure {
+  margin: 0;
+}
+.cec-home .detail-copy :is(img, video) {
+  max-width: 100%;
+  border-radius: 0.75rem 0.75rem 0.75rem 0;
+}
+.cec-home .detail-copy .detail-image {
+  max-height: 34rem;
+  width: 100%;
+  object-fit: contain;
+  background: var(--page-panel);
+}
+.cec-home .team-detail .detail-image {
+  max-width: 26rem;
+}
+.cec-home .detail-section {
+  margin-block-start: 0.5rem;
+}
+.cec-home .detail-section > h2,
+.cec-home .detail-aside h2 {
+  margin-block-end: 0.7rem;
+  font-size: 1.45rem;
+}
+.cec-home .detail-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 1rem;
+}
+.cec-home .detail-photos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.cec-home .detail-aside {
+  display: grid;
+  gap: 1rem;
+}
+.cec-home .detail-aside section,
+.cec-home .resource-status {
+  padding: 1.25rem;
+  background: var(--page-panel);
+  border-inline-start: 0.25rem solid var(--cec-background-navbar);
+}
+.cec-home .detail-aside dl div {
+  padding-block: 0.6rem;
+  border-block-end: 1px solid var(--page-line);
+}
+.cec-home .detail-aside dt {
+  font-weight: 600;
+}
+.cec-home .detail-aside ul {
+  padding-inline-start: 1.2rem;
+}
+.cec-home .detail-aside li + li {
+  margin-block-start: 0.4rem;
+}
+.cec-home .company-lead {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  color: white;
+  background: var(--cec-background-navbar);
+}
+.cec-home .company-lead img {
+  width: 100%;
+  height: 100%;
+  max-height: 29rem;
+  object-fit: cover;
+}
+.cec-home .company-history {
+  display: grid;
+  align-content: center;
+  gap: 0.9rem;
+  padding: clamp(1.5rem, 5vw, 4rem);
+}
+.cec-home .company-history :focus-visible {
+  outline-color: white;
+}
+.cec-home .company-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-block: 2rem;
+  background: var(--page-panel);
+}
+.cec-home .company-stats > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: clamp(0.9rem, 3vw, 2rem);
+}
+.cec-home .company-stats dd {
+  font-size: clamp(1.65rem, 4vw, 3rem);
+  font-weight: 600;
+  color: var(--cec-background-navbar);
+}
+.cec-home .company-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+.cec-home .company-sections section {
+  padding: clamp(1.15rem, 3vw, 2rem);
+  border: 1px solid var(--page-line);
+}
+.cec-home .company-sections h2 {
+  margin-block-end: 0.75rem;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+.cec-home .company-sections li + li {
+  margin-block-start: 0.5rem;
+}
+@media (max-width: 880px) {
+  .cec-home .directory-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cec-home .detail-layout,
+  .cec-home .company-lead {
+    grid-template-columns: 1fr;
+  }
+  .cec-home .company-lead img {
+    max-height: 20rem;
+  }
+}
+@media (max-width: 560px) {
+  .cec-home :is(.directory-grid, .company-sections) {
+    grid-template-columns: 1fr;
+  }
+  .cec-home .company-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

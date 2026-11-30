@@ -1,0 +1,18 @@
+<nav class="sector-nav" aria-label="Engineering services">
+      <div class="wrap sector-slider">
+        <button class="sector-control sector-control--previous" type="button" aria-label="Previous services" aria-controls="sector-list" [hidden]="!overflow()" [attr.aria-disabled]="atStart()" (click)="move(-1)"><span aria-hidden="true">‹</span></button>
+        <ul class="sector-list" id="sector-list" #serviceList (scroll)="syncControls()">
+          @for (service of services; track service.slug) {
+            <li>
+              <a [href]="'/service/' + service.slug">
+                <span class="sector-icon">
+                  <svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path [attr.d]="icons[service.slug] || icons['feasibility-studies']" /></svg>
+                </span>
+                <span>{{ service.title }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+        <button class="sector-control sector-control--next" type="button" aria-label="Next services" aria-controls="sector-list" [hidden]="!overflow()" [attr.aria-disabled]="atEnd()" (click)="move(1)"><span aria-hidden="true">›</span></button>
+      </div>
+    </nav>

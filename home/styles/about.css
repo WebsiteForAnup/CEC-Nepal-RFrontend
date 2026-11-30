@@ -1,0 +1,31 @@
+.cec-home .about { background: var(--cec-background-navbar); color: white; }
+.cec-home .about .eyebrow { color: var(--cec-text-impact-generation); }
+.cec-home .about :focus-visible { outline-color: white; }
+.cec-home .about-layout {
+  display: grid;
+  grid-template-columns: 53fr 47fr;
+  grid-template-areas: "copy image";
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+}
+.cec-home .about-layout .section-copy { grid-area: copy; }
+.cec-home .section-copy > p:not(.eyebrow) { margin-block: 1.25rem 1.75rem; }
+.cec-home .about-image {
+  grid-area: image;
+  width: 100%;
+  aspect-ratio: 655 / 532;
+  object-fit: cover;
+  /* Rotate the cut 15° anticlockwise around its midpoint at this aspect ratio. */
+  clip-path: polygon(79.41% 0, 100% 0, 100% 100%, 20.59% 100%);
+}
+
+@media (max-width: 700px) {
+  .cec-home .about-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas: "image" "copy";
+  }
+  .cec-home .about-image {
+    aspect-ratio: 301 / 201;
+    clip-path: polygon(38.37% 0, 100% 0, 100% 100%, 11.63% 100%);
+  }
+}

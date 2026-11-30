@@ -1,0 +1,59 @@
+<main class="inner-page contact-page" id="main" tabindex="-1">
+  <section class="page-banner">
+    <div class="wrap">
+      <nav class="page-crumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span>Contact</span></nav>
+      <h1>Talk to our team.</h1>
+      <p>Planning a new project or advancing an existing one? Start a conversation with CEC Nepal.</p>
+    </div>
+  </section>
+  <div class="wrap page-content contact-content">
+    <div class="contact-grid">
+      <section class="contact-form" aria-labelledby="inquiry-title">
+        <h2 id="inquiry-title">Tell us about your project</h2>
+        <form method="post" [attr.action]="'https://formspree.io/f/' + contact.formspreeId">
+          <div class="contact-fields">
+            <label>Full name <input name="name" autocomplete="name" required></label>
+            <label>Email address <input name="email" type="email" autocomplete="email" required></label>
+            <label>Organization <input name="organization" autocomplete="organization"></label>
+            <label>Project stage
+              <select name="service">
+                <option value="">Select a project stage</option>
+                @for (service of services; track service) { <option>{{ service }}</option> }
+              </select>
+            </label>
+          </div>
+          <label>Your message <textarea name="message" rows="5" required></textarea></label>
+          <p>Formspree delivers your inquiry to CEC Nepal. Read our <a href="/privacy">privacy policy</a>.</p>
+          <button class="button contact-submit" type="submit">Send inquiry</button>
+        </form>
+      </section>
+      <aside class="contact-info" aria-labelledby="contact-info-title">
+        <h2 id="contact-info-title">Contact details</h2>
+        <address>
+          @for (line of contact.addressLines; track line) { <span>{{ line }}</span> }
+          <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+          <a [href]="phoneHref(contact.phone)">{{ contact.phone }}</a>
+        </address>
+        <h3>Office hours</h3>
+        <dl>
+          @for (hours of contact.officeHours; track hours.days) {
+            <div><dt>{{ hours.days }}</dt><dd>{{ hours.openTime }}@if (hours.openTime !== hours.closeTime) { – {{ hours.closeTime }} }</dd></div>
+          }
+        </dl>
+      </aside>
+    </div>
+    <section class="contact-offices" aria-labelledby="office-title">
+      <div class="office-heading"><h2 id="office-title">Our offices</h2><a href="/contact?view=map">View interactive office map</a></div>
+      <div>
+        @for (office of contact.mapCoordinates; track office.priority) {
+          <article>
+            <h3>{{ office.popUpDetails.type }}</h3>
+            <p>{{ office.popUpDetails.address }}</p>
+            <a [href]="phoneHref(office.popUpDetails.phone)">{{ office.popUpDetails.phone }}</a>
+            <a [href]="officeMap(office)">Map and directions</a>
+          </article>
+        }
+      </div>
+    </section>
+  </div>
+</main>

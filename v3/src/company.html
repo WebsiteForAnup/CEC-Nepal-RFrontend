@@ -1,0 +1,30 @@
+<main class="inner-page company-overview" id="main" tabindex="-1">
+  <section class="page-banner">
+    <div class="wrap">
+      <nav class="page-crumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span>Company</span></nav>
+      <p class="eyebrow">{{ content.about.subtitle }}</p>
+      <h1>{{ content.about.title }}</h1>
+      <p>{{ content.about.intro }}</p>
+    </div>
+  </section>
+  <div class="wrap page-content company-page">
+    <div class="company-lead">
+      <img src="/images/services/solar-1.jpg" alt="Rows of photovoltaic panels">
+      <section class="company-history">
+        <p class="eyebrow">Established {{ content.about.history.founded }}</p>
+        <h2>{{ content.company.meta.name }}</h2>
+        <p>{{ content.about.history.milestone }}</p>
+        <a class="button button--light" routerLink="/team">Meet our team</a>
+      </section>
+    </div>
+    <dl class="company-stats">@for (stat of content.home.statistics; track stat.id) {
+      <div><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>
+    }</dl>
+    <div class="company-sections" id="company-profile">
+      <section><h2>{{ content.profile.vision.title }}</h2><p>{{ content.profile.vision.content }}</p></section>
+      <section><h2>{{ content.profile.mission.title }}</h2><p>{{ content.profile.mission.content }}</p></section>
+      <section><h2>{{ content.profile.objectives.title }}</h2><ul>@for (item of content.profile.objectives.items; track item) { <li>{{ item }}</li> }</ul></section>
+      <section><h2>{{ content.profile.goals.title }}</h2><ul>@for (item of content.profile.goals.items; track item) { <li>{{ item }}</li> }</ul></section>
+    </div>
+  </div>
+</main>

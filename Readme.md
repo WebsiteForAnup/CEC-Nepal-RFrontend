@@ -50,3 +50,7 @@ Frontend application for the Consulting Engineers' Consortium (CEC) Nepal websit
 - Nginx configuration
 - Certbot for SSL renewal and activation
 - Deployment script (YAML)
+
+## Website to Study and implement
+
+- https://stxgroup.com/strive

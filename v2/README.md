@@ -158,3 +158,11 @@ Readability and UI maintenance:
   Leaflet provides street/satellite selection and status layer toggles.
 - The logo/menu bar stays at the top while scrolling. News ticker controls use
   one accessible pause/play icon; news items contain no decorative icon.
+# Color palette selection
+
+Set `CEC_PALETTE=colors2` in `v2/.env` to use `src/colors2.css`.
+Use `CEC_PALETTE=default` (or omit it) for the original `src/color.css`.
+Restart `npm run dev:v2` after changing the setting. For production, rebuild
+with `npm run build:v2` and deploy the resulting client and server bundles.
+The palette is selected by Vite at build time; restarting production alone
+does not change it. Shell environment variables override the `.env` setting.

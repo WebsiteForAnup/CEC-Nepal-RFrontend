@@ -11,10 +11,10 @@ export default function HomeHero() {
       />
       <div className="cec-hero-shape" aria-hidden="true" />
       <div className="cec-container cec-hero-content">
-        <p className="cec-eyebrow">
+        {/* <p className="cec-eyebrow">
           <span />
           ENGINEERING NEPAL’S ENERGY FUTURE
-        </p>
+        </p> */}
         <h1 id="hero-title">
           <span className="cec-headline-band">From nature</span>
           <br />
@@ -22,24 +22,24 @@ export default function HomeHero() {
           <br />
           <span className="cec-headline-band cec-headline-band--cec-color-brand-accent">Clean energy.</span>
         </h1>
-        <p className="cec-hero-intro">
+        {/* <p className="cec-hero-intro">
           Turning renewable potential into lasting progress.
           <br />
           Your engineering partner, from concept to commissioning.
-        </p>
-        <Link className="cec-button cec-feature-button" to="/contact">
+        </p> */}
+        {/* <Link className="cec-button cec-feature-button" to="/contact">
           Contact us
-        </Link>
+        </Link> */}
       </div>
       <div className="cec-container cec-hero-foot">
         <span>HYDROPOWER / SOLAR / INFRASTRUCTURE</span>
-        <Link to="/project/seti-khola-hydropower-project">
+        {/* <Link to="/project/seti-khola-hydropower-project">
           <span>
             SETI KHOLA, NEPAL
             <br />
             <strong>22 MW of renewable potential</strong>
           </span>
-        </Link>
+        </Link> */}
       </div>
     </section>
   );

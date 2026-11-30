@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "cli": {
+    "analytics": false
+  },
+  "projects": {
+    "cec": {
+      "projectType": "application",
+      "root": "",
+      "sourceRoot": "src",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "src/main.ts",
+            "index": "src/index.html",
+            "tsConfig": "tsconfig.json",
+            "assets": [
+              {
+                "glob": "**/*",
+                "input": ".assets",
+                "output": "/",
+                "ignore": [
+                  "style.css",
+                  "styles/**",
+                  "fonts/*.woff2"
+                ]
+              }
+            ],
+            "styles": [
+              "node_modules/leaflet/dist/leaflet.css",
+              ".assets/style.css",
+              "src/pages.css",
+              "src/styles/directory-pages.css",
+              "src/styles/editorial-pages.css",
+              "src/styles/contact-page.css"
+            ]
+          },
+          "configurations": {
+            "production": {
+              "outputHashing": "all"
+            },
+            "development": {
+              "optimization": false,
+              "sourceMap": true
+            }
+          },
+          "defaultConfiguration": "production"
+        },
+        "serve": {
+          "builder": "@angular/build:dev-server",
+          "options": {
+            "buildTarget": "cec:build:development",
+            "proxyConfig": "proxy.conf.mjs"
+          }
+        }
+      }
+    }
+  }
+}

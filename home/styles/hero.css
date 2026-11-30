@@ -1,0 +1,63 @@
+.cec-home .hero {
+  position: relative;
+  isolation: isolate;
+  /* Extend the photo behind the transparent header at the top of the page. */
+  margin-block-start: calc(-1 * var(--brand-height));
+  background: var(--cec-color-brand);
+  color: white;
+}
+.cec-home .hero-image, .cec-home .hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cec-home .hero-image { object-fit: cover; object-position: center; z-index: -2; }
+.cec-home .hero::after {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(180deg, #102736cf, transparent 12rem),
+              linear-gradient(90deg, #102736f0 0%, #102736b8 45%, #10273628 100%),
+              linear-gradient(0deg, #102736b8, transparent 30%);
+}
+.cec-home .hero-layout {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 1.25rem;
+  min-height: calc(var(--nav-height) + clamp(36.4375rem, 55.56vw, 50rem));
+  padding-block: calc(var(--brand-height) + 1rem) 7rem;
+}
+.cec-home .hero-copy { align-self: center; }
+
+.cec-home .hero .eyebrow { color: var(--cec-text-impact-generation); }
+.cec-home .hero h1 {
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -.035em;
+}
+.cec-home .hero h1 span { color: var(--cec-color-brand-accent); }
+@media (min-width: 1024px) {
+  .cec-home .hero h1 br { display: none; }
+}
+.cec-home .hero-copy > p:not(.eyebrow) {
+  max-width: 31rem;
+  margin-block: 1.5rem;
+}
+.cec-home .hero-caption {
+  position: absolute;
+  right: max(var(--gutter), calc((100% - 80rem) / 2));
+  bottom: 1.5rem;
+  border-left: 2px solid var(--cec-text-impact-generation);
+  padding-left: .85rem;
+  text-decoration: none;
+}
+.cec-home .hero-caption:hover strong { text-decoration: underline; }
+.cec-home .hero-caption span { display: block; font-size: .875rem; }
+
+.cec-home .hero :focus-visible { outline-color: white; }
+
+@media (max-width: 700px) {
+  .cec-home .hero h1 { font-size: 2.75rem; }
+  .cec-home .hero::after { background: linear-gradient(180deg, #102736cf, transparent 12rem), linear-gradient(90deg, #102736ec, #10273663), linear-gradient(0deg, #102736be, transparent 35%); }
+}

@@ -13,7 +13,7 @@ export default function Page({
     <main id="main-content" className="cec-page">
       <header className="cec-page-heading">
         <div className="cec-container">
-          <Link to="/" className="cec-eyebrow">
+          <Link to="/" reloadDocument className="cec-eyebrow">
             CEC NEPAL /
           </Link>
           <h1>{title}</h1>

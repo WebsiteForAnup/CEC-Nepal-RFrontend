@@ -509,6 +509,144 @@
   object-position: 44% center;
   flex-shrink: 0;
 }
+:where(.root) :global(.cec-mega-panel).demoPanel {
+  max-height: 65dvh;
+  overflow: auto;
+  font-size: var(--cec-fs-body, 1rem);
+  font-weight: 400;
+}
+
+.demoLayout {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr);
+  gap: clamp(1rem, 4vw, 3rem);
+  padding-block: 1.5rem;
+}
+
+.demoCategories {
+  display: grid;
+  align-content: start;
+  gap: 0.5rem;
+  padding-inline-end: 1rem;
+  border-inline-end: 1px solid var(--cec-border-default);
+}
+
+.demoCategories button {
+  padding: 0.625rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.demoCategories button:hover,
+.demoCategories button[aria-pressed='true'] {
+  background: var(--cec-background-highlight);
+  color: var(--cec-color-brand);
+}
+
+.demoCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demoCards a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--cec-border-default);
+  background: var(--cec-background-default);
+}
+
+.demoCards a:hover,
+.demoCards a:focus-visible {
+  border-color: var(--cec-color-accent);
+}
+
+.demoCards img {
+  display: block;
+  width: 4rem;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.demoCards span {
+  display: grid;
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.demoCards small {
+  color: var(--cec-text-muted);
+}
+
+.demoMobile {
+  display: none;
+}
+
+@media (max-width: 850px) {
+  :where(.root) :global(.cec-mega-panel).demoPanel {
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+  }
+
+  .demoLayout {
+    display: none;
+  }
+
+  .demoMobile {
+    display: block;
+    padding: 0.25rem 0.75rem;
+  }
+
+  .demoMobile details + details {
+    border-block-start: 1px solid var(--cec-border-default);
+  }
+
+  .demoMobile summary,
+  .demoMobile a {
+    min-height: 2.75rem;
+    padding: 0.625rem;
+  }
+
+  .demoMobile summary {
+    font-weight: 650;
+    cursor: pointer;
+  }
+
+  .demoMobile ul {
+    margin: 0 0 0.5rem 1.25rem;
+    padding: 0;
+    border-inline-start: 1px solid var(--cec-border-default);
+    list-style: none;
+  }
+
+  .demoMobile a {
+    display: flex;
+    align-items: center;
+  }
+
+  .demoMobile a:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(.root) :global(.cec-mega-panel).demoPanel {
+    animation: none;
+  }
+}
+
 @keyframes revealMenu {
   from {
     opacity: 0;

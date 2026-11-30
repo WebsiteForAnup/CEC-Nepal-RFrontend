@@ -1,0 +1,58 @@
+.cec-home .contact-page .page-banner {
+  background: linear-gradient(115deg, #142d42, #205447);
+  padding-block-end: clamp(4rem, 9vw, 7rem);
+}
+
+.cec-home .contact-page .contact-content { padding-block-start: 0; }
+.cec-home .contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(15rem, 1fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  position: relative;
+  margin-block-start: -2rem;
+  align-items: start;
+}
+
+.cec-home :is(.contact-form, .contact-info) {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+  border: 1px solid var(--page-line);
+  border-radius: .75rem .75rem .75rem 0;
+  background: var(--cec-background-default);
+  overflow-wrap: anywhere;
+}
+.cec-home .contact-form { box-shadow: 0 .6rem 2rem #152b4314; }
+.cec-home .contact-info { background: var(--page-panel); border-block-start: 4px solid var(--cec-background-navbar); }
+.cec-home .contact-grid h2, .cec-home .contact-offices h2 { margin-block-end: 1.2rem; font-size: clamp(1.4rem, 3vw, 2rem); }
+.cec-home .contact-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.cec-home .contact-form form { display: grid; gap: 1rem; }
+.cec-home .contact-form label { display: grid; gap: .35rem; font-weight: 600; }
+.cec-home .contact-form :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  min-height: 3rem;
+  padding: .65rem .8rem;
+  border: 1px solid #8ca096;
+  border-radius: .35rem;
+  color: inherit;
+  background: var(--cec-background-default);
+  font: inherit;
+  font-weight: 400;
+}
+.cec-home .contact-form textarea { resize: vertical; }
+.cec-home .contact-form form > p { color: var(--cec-text-muted); font-size: .95rem; }
+.cec-home .contact-submit { background: var(--cec-background-navbar); color: white; border: 1px solid var(--cec-background-navbar); cursor: pointer; }
+.cec-home .contact-submit:is(:hover, :focus-visible) { background: white; color: var(--cec-background-navbar); }
+.cec-home .contact-info address { display: grid; gap: .4rem; margin-block-end: 1.4rem; font-style: normal; }
+.cec-home .contact-info dl > div { display: flex; flex-wrap: wrap; gap: .25rem .9rem; justify-content: space-between; padding-block: .65rem; border-block-end: 1px solid var(--page-line); }
+.cec-home .contact-offices { margin-block-start: clamp(2rem, 5vw, 4rem); }
+.cec-home .contact-offices .office-heading { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; }
+.cec-home .contact-offices > div:not(.office-heading) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.cec-home .contact-offices article { display: grid; justify-items: start; gap: .45rem; border: 1px solid var(--page-line); padding: clamp(1rem, 3vw, 1.65rem); }
+.cec-home .contact-offices a { text-underline-offset: .2em; }
+
+@media (max-width: 840px) {
+  .cec-home .contact-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+  .cec-home :is(.contact-fields, .contact-offices > div:not(.office-heading)) { grid-template-columns: 1fr; }
+}

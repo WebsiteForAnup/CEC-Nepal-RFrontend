@@ -1,0 +1,109 @@
+<main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-image" src="images/gallery/projects/seti-khola-hydro.jpg" alt="" fetchpriority="high">
+      <div class="wrap hero-layout">
+        @if (!mobileTicker()) {
+          <ng-container [ngTemplateOutlet]="ticker" />
+        }
+        <div class="hero-copy">
+          <p class="eyebrow">{{ content.home.hero.badge }}</p>
+          <h1 id="hero-title">From nature <br>to nation<span>.</span></h1>
+          <p>{{ content.home.hero.subtitle }}</p>
+          <a class="button button--light" href="#projects">Explore our projects</a>
+        </div>
+        @if (heroProject; as project) {
+          <a class="hero-caption" [href]="'/project/' + project.slug">
+            <strong>{{ project.name }}</strong>
+            <span>{{ project.capacity }} · {{ project.location }}</span>
+          </a>
+        }
+      </div>
+    </section>
+
+    @if (mobileTicker()) {
+      <ng-container [ngTemplateOutlet]="ticker" />
+    }
+
+    <cec-service-links />
+
+    <section class="section about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-layout">
+        <img class="about-image" src="images/services/solar-1.jpg" alt="Rows of photovoltaic panels" loading="lazy">
+        <div class="section-copy">
+          <p class="eyebrow">{{ content.about.subtitle }}</p>
+          <h2 id="about-title">{{ content.about.title }}</h2>
+          <p>{{ content.about.intro }}</p>
+          <a class="button button--light" href="/company">About the company</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <h2 id="services-title">Our expertise</h2>
+        <p class="service-intro">{{ content.profile.mission.content }}</p>
+        <div class="service-grid">
+          @for (service of services; track service.slug) {
+            <article class="service-card">
+              <h3><a [href]="'/service/' + service.slug">{{ service.title }}</a></h3>
+              <p>{{ service.description }}</p>
+            </article>
+          }
+        </div>
+        <a class="button button--outline" href="/services">View all services</a>
+      </div>
+    </section>
+
+    <section class="impact" aria-labelledby="impact-title">
+      <div class="wrap impact-layout">
+        <h2 id="impact-title">Our work in numbers</h2>
+        <dl class="impact-stats">
+          @for (stat of content.home.statistics; track stat.id) {
+            <div><dt>{{ stat.label }}</dt><dd>{{ stat.value }}</dd></div>
+          }
+        </dl>
+      </div>
+    </section>
+
+    <section class="wrap section" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Selected work</p><h2 id="projects-title">Hydropower projects</h2></div>
+        <a class="button button--outline" href="/projects">View project portfolio</a>
+      </div>
+      <div class="project-grid">
+        @for (project of projects; track project.slug) {
+          <article class="project-card">
+            <a [href]="'/project/' + project.slug">
+              @if (project.image_url) {
+                <img [src]="project === heroProject ? '/images/gallery/projects/seti-khola-hydro.jpg' : project.image_url" alt="" loading="lazy">
+              }
+              <div class="project-copy"><p>{{ project.capacity }}</p><h3>{{ project.name }}</h3></div>
+            </a>
+          </article>
+        }
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-layout">
+        <div><h2 id="contact-title">Let’s talk about your project.</h2><p>Tell us what you’re planning and where you need engineering support.</p></div>
+        <a class="button button--light" [href]="'mailto:' + content.contact.email">Email our team</a>
+      </div>
+    </section>
+  </main>
+
+
+<ng-template #ticker>
+    @if (currentUpdate(); as update) {
+    <section class="news-ticker" aria-labelledby="ticker-title">
+      <h2 class="ticker-title" id="ticker-title">News &amp; updates</h2>
+      <ul class="ticker-items" id="ticker-items" aria-live="polite" aria-atomic="true">
+        <li><span>{{ update.label }}</span> <a [href]="update.href">{{ update.title }}</a></li>
+      </ul>
+      <div class="ticker-controls" [hidden]="updates.length < 2">
+        <button type="button" aria-controls="ticker-items" aria-label="Previous update" (click)="stepUpdate(-1)"><span aria-hidden="true">‹</span></button>
+        <button type="button" aria-controls="ticker-items" aria-label="Next update" (click)="stepUpdate(1)"><span aria-hidden="true">›</span></button>
+      </div>
+    </section>
+    }
+</ng-template>

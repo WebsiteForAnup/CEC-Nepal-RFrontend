@@ -1,0 +1,93 @@
+.cec-home :is(.projects-index, .downloads-index, .articles-index) .page-banner {
+  border-block-end: 1px solid var(--page-line);
+}
+
+.cec-home .projects-index .page-banner {
+  padding-block-end: clamp(4rem, 8vw, 7rem);
+  background:
+    linear-gradient(90deg, #102c38f7, #102c38a6),
+    url("/images/gallery/projects/seti-khola-hydro.jpg") center 44% / cover;
+}
+
+.cec-home :is(.projects-index, .downloads-index, .articles-index) .page-content {
+  padding-block-start: 0;
+}
+
+.cec-home :is(.projects-index, .downloads-index, .articles-index) .page-filters {
+  position: relative;
+  margin-block: -1.75rem 0;
+  border-radius: .65rem;
+  background: var(--cec-background-default);
+  box-shadow: 0 .6rem 2rem #152b4314;
+}
+
+.cec-home :is(.projects-index, .downloads-index, .articles-index) .page-results {
+  align-items: center;
+  margin-block: 1.6rem;
+  color: var(--cec-text-muted);
+}
+
+.cec-home .projects-index .page-results a {
+  color: var(--cec-background-navbar);
+  font-weight: 600;
+  text-underline-offset: .25em;
+}
+
+.cec-home .projects-index .directory-image { aspect-ratio: 16 / 9; }
+.cec-home .projects-index .directory-copy > .eyebrow {
+  justify-self: start;
+  border-radius: 2rem;
+  padding: .2rem .65rem;
+  background: var(--page-panel);
+  letter-spacing: .045em;
+}
+.cec-home .projects-index .directory-meta { font-weight: 600; }
+
+.cec-home .downloads-index .page-banner {
+  background: linear-gradient(115deg, #143a31, #215b45);
+  padding-block-end: clamp(4rem, 8vw, 6rem);
+}
+
+.cec-home .downloads-index .directory-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.cec-home .downloads-index .directory-copy {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  column-gap: 1rem;
+}
+
+.cec-home .downloads-index .directory-copy > :not(.resource-icon) { grid-column: 2; }
+.cec-home .downloads-index .resource-icon {
+  grid-area: 1 / 1 / span 2;
+  width: 100%;
+  height: auto;
+  padding: .55rem .65rem;
+  color: var(--cec-background-navbar);
+  background: var(--page-panel);
+  border-radius: .45rem .45rem .45rem 0;
+}
+.cec-home .downloads-index .directory-meta { font-weight: 600; }
+
+.cec-home .articles-index .page-banner {
+  background: linear-gradient(115deg, #192f4d, #294e62);
+  padding-block-end: clamp(4rem, 8vw, 6.5rem);
+}
+
+.cec-home .articles-index .directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cec-home .articles-index .directory-card:has(img) .directory-image { aspect-ratio: 16 / 8; }
+.cec-home .articles-index .directory-card { border: 0; border-block-start: 3px solid var(--cec-background-navbar); border-radius: 0; background: var(--page-panel); }
+.cec-home .articles-index .directory-image { border-radius: 0; }
+.cec-home .articles-index .directory-copy h2 { font-size: clamp(1.35rem, 2.8vw, 2rem); }
+.cec-home .articles-index .directory-card a:is(:hover, :focus-visible) { background: #e3efe8; }
+
+@media (max-width: 640px) {
+  .cec-home :is(.downloads-index, .articles-index) .directory-grid { grid-template-columns: 1fr; }
+  .cec-home :is(.projects-index, .downloads-index, .articles-index) .page-filters label { flex-basis: 100%; }
+}
+
+.cec-home .resource-actions { display: flex; flex-wrap: wrap; gap: .8rem 1rem; align-items: center; }
+.cec-home .resource-preview h2 { margin-block-end: .75rem; font-size: clamp(1.25rem, 2.5vw, 1.8rem); }
+.cec-home .resource-preview object { display: block; width: 100%; height: clamp(24rem, 70vh, 48rem); border: 1px solid var(--page-line); border-radius: .5rem; background: var(--page-panel); }
+.cec-home .resource-availability { color: var(--cec-background-navbar); font-size: .9rem; font-weight: 600; }

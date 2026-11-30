@@ -8,7 +8,7 @@ export default function SiteFooter() {
       <div className="cec-container">
         <div className="cec-footer-top">
           <div>
-            <Link className="cec-footer-brand" to="/">
+            <Link className="cec-footer-brand" to="/" reloadDocument>
               cEc<span>NEPAL</span>
               <span className="cec-brand-dot" />
             </Link>

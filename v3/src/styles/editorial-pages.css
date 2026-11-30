@@ -1,0 +1,88 @@
+.cec-home :is(.service-story, .news-story, .company-overview) .page-banner .wrap {
+  position: relative;
+}
+
+.cec-home .service-story .page-banner {
+  background: linear-gradient(120deg, #123734, #245c47);
+}
+
+.cec-home .service-story .page-banner h1 { max-width: 24ch; }
+.cec-home .service-story .detail-layout { grid-template-columns: minmax(0, 2fr) minmax(14rem, 1fr); }
+.cec-home .service-story .detail-image { aspect-ratio: 16 / 8; object-fit: cover; }
+.cec-home .service-story .detail-copy .detail-intro {
+  padding-inline-start: 1.1rem;
+  border-inline-start: 3px solid var(--cec-background-navbar);
+  font-weight: 500;
+}
+.cec-home .service-story .detail-section {
+  padding-block: 1.4rem 0;
+  border-block-start: 1px solid var(--page-line);
+}
+.cec-home .service-story .detail-section > h2 { font-size: clamp(1.35rem, 3vw, 1.95rem); }
+.cec-home .service-story .detail-section li + li { margin-block-start: .5rem; }
+.cec-home .service-story .detail-aside section { border-radius: 0 .6rem .6rem 0; }
+
+.cec-home .news-story .page-banner {
+  background: linear-gradient(120deg, #152a45, #284c60);
+}
+
+.cec-home .news-story .page-banner h1 {
+  max-width: 27ch;
+  font-size: clamp(2rem, 5vw, 4rem);
+  overflow-wrap: break-word;
+}
+.cec-home .news-story .page-banner time { display: inline-block; color: #d7e9e1; }
+.cec-home .news-story .page-banner .detail-meta { display: inline; margin-inline-start: .7rem; }
+.cec-home .news-story .detail-copy .detail-intro {
+  color: var(--cec-color-brand);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 500;
+}
+.cec-home .news-story .detail-copy > p { max-width: 67ch; }
+.cec-home .news-story .detail-copy figure {
+  padding-block-end: .65rem;
+  border-block-end: 1px solid var(--page-line);
+}
+.cec-home .news-story .detail-copy figure img { max-height: 34rem; width: 100%; object-fit: contain; background: var(--page-panel); }
+.cec-home .news-story .detail-copy figcaption { margin-block-start: .45rem; color: var(--cec-text-muted); }
+.cec-home .news-story .detail-aside { padding-block-start: .8rem; border-block-start: 1px solid var(--page-line); }
+
+.cec-home .company-overview .page-banner {
+  background: linear-gradient(115deg, #142f3c, #205345);
+}
+.cec-home .company-overview .company-lead { border-radius: .8rem .8rem .8rem 0; overflow: hidden; }
+.cec-home .company-overview .company-history .eyebrow { color: #c1f3d1; }
+.cec-home .company-overview .company-stats {
+  margin-block: clamp(1.5rem, 4vw, 3rem);
+  border-block: 1px solid var(--page-line);
+}
+.cec-home .company-overview .company-stats > div + div { border-inline-start: 1px solid var(--page-line); }
+.cec-home .company-overview .company-sections { scroll-margin-top: calc(var(--brand-height) + 1rem); }
+.cec-home .company-overview .company-sections section { border-block-start: 3px solid var(--cec-background-navbar); }
+.cec-home .company-overview .company-sections section:nth-child(-n + 2) { background: var(--page-panel); }
+
+@media (max-width: 880px) {
+  .cec-home .service-story .detail-layout { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .cec-home .company-overview .company-stats > div:nth-child(3) { border-inline-start: 0; }
+  .cec-home .company-overview .company-stats > div:nth-child(n + 3) { border-block-start: 1px solid var(--page-line); }
+}
+
+.cec-home .detail-aside .article-preview { padding: 0; border: 1px solid var(--page-line); border-block-start: 3px solid var(--cec-background-navbar); }
+.cec-home .article-preview a { display: grid; gap: .65rem; padding: 1rem; text-decoration: none; }
+.cec-home .article-preview a:is(:hover, :focus-visible) h2 { text-decoration: underline; }
+.cec-home .article-preview img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.cec-home .article-preview h2 { margin: 0; font-size: 1.15rem; }
+
+.cec-home .related-directory {
+  grid-column: 1 / -1;
+  padding-block-start: clamp(1.5rem, 4vw, 3rem);
+  border-block-start: 1px solid var(--page-line);
+}
+.cec-home .related-directory > h2 { margin-block-end: 1.25rem; }
+.cec-home .related-directory .directory-image { aspect-ratio: 16 / 9; }
+.cec-home .related-directory .directory-card a:is(:hover, :focus-visible) h3 {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}

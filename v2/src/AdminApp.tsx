@@ -27,9 +27,9 @@ function AdminContent() {
   return (
     <>
       <header className="v2-header">
-        <Link to="/">CEC Nepal</Link>
+        <Link to="/" reloadDocument>CEC Nepal</Link>
         <nav aria-label="Main navigation">
-          <Link to="/">Home</Link>
+          <Link to="/" reloadDocument>Home</Link>
           <Link to="/auth/sign-in">Sign in</Link>
         </nav>
       </header>
@@ -78,7 +78,7 @@ function AdminContent() {
             element={
               <main className="v2-home">
                 <h1>Page not found</h1>
-                <Link to="/">Return home</Link>
+                <Link to="/" reloadDocument>Return home</Link>
               </main>
             }
           />

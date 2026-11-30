@@ -1,0 +1,136 @@
+<main class="inner-page" [class.service-story]="kind === 'services'" [class.news-story]="kind === 'news' || kind === 'articles'" id="main" tabindex="-1">
+  <section class="page-banner">
+    <div class="wrap">
+      <nav class="page-crumbs" aria-label="Breadcrumb">
+        <a routerLink="/">Home</a><a [routerLink]="'/' + kind">{{ collection.label }}</a>
+      </nav>
+      @if (detail(); as item) {
+        @if (item.category) { <p class="eyebrow">{{ item.category }}</p> }
+        <h1>{{ item.title }}</h1>
+        @if (item.date) { <time [attr.datetime]="item.date">{{ item.date | date:'mediumDate':'UTC' }}</time> }
+        @if (item.meta) { <p class="detail-meta">{{ item.meta }}</p> }
+      } @else {
+        <h1>Page not found</h1>
+      }
+    </div>
+  </section>
+  @if (detail(); as item) {
+    @if (showMap()) {
+      <div class="wrap page-content"><cec-project-map [slug]="item.slug" />
+        <a [routerLink]="['/project', item.slug]">Back to project overview</a>
+      </div>
+    } @else {
+    <div class="wrap page-content detail-layout" [class.team-detail]="kind === 'team'">
+      <article class="detail-copy">
+        @if (item.image) {
+          <img class="detail-image" [src]="item.image" [alt]="kind === 'team' || kind === 'galleries' ? item.title : ''" (error)="replaceImage($event)">
+        }
+        @if (item.description) { <p class="detail-intro">{{ item.description }}</p> }
+        @if (item.blocks?.length) {
+          @for (block of item.blocks; track $index) {
+            @switch (block.type) {
+              @case ('paragraph') { <p [innerHTML]="block.value"></p> }
+              @case ('image') {
+                @if (block.url) { <figure><img [src]="block.url" [alt]="block.caption || ''" loading="lazy" (error)="replaceImage($event)">@if (block.caption) { <figcaption>{{ block.caption }}</figcaption> }</figure> }
+              }
+              @case ('video') {
+                @if (block.url) { <figure><video controls preload="none" [src]="block.url"></video>@if (block.caption) { <figcaption>{{ block.caption }}</figcaption> }</figure> }
+              }
+              @case ('youtube') {
+                @if (block.url) { <cec-youtube-preview [url]="block.url" [caption]="block.caption || ''" /> }
+              }
+              @case ('youtube-shorts') {
+                @if (block.url) { <cec-youtube-preview [url]="block.url" [caption]="block.caption || ''" [vertical]="true" /> }
+              }
+              @default {
+                @if (block.url && editorialLink(block.url)) { <p><a [href]="block.url">{{ block.caption || 'View the original post' }}</a></p> }
+              }
+            }
+          }
+        } @else if (item.body) { <p class="body-copy">{{ item.body }}</p> }
+        @for (section of item.sections; track $index) {
+          @if (section.text || section.items?.length) {
+            <section class="detail-section">
+              <h2>{{ section.title }}</h2>
+              @if (section.text) { <p>{{ section.text }}</p> }
+              @if (section.items?.length) { <ul>@for (entry of section.items; track $index) { <li>{{ entry }}</li> }</ul> }
+            </section>
+          }
+        }
+        @if (item.photos?.length) {
+          <section class="detail-section"><h2>Project photography</h2><div class="detail-photos">
+            @for (photo of item.photos; track photo) {
+              <a [href]="photo"><img [src]="photo" [alt]="item.title + ' photograph ' + ($index + 1)" loading="lazy" (error)="replaceImage($event)"></a>
+            }
+          </div></section>
+        }
+        @if (kind === 'downloads') {
+          @if (item.file; as file) {
+            <div class="resource-actions">
+              <a class="button button--outline" [href]="file.url" download>Download {{ item.title }}</a>
+              @if (file.pdf) { <a [href]="file.url" target="_blank" rel="noopener">Open PDF in a new tab</a> }
+            </div>
+            @if (pdfPreview(); as preview) {
+              <section class="resource-preview" aria-labelledby="resource-preview-title">
+                <h2 id="resource-preview-title">PDF preview</h2>
+                <object [data]="preview" type="application/pdf" [attr.aria-label]="item.title + ' PDF preview'">
+                  <p>Inline PDF viewing is unavailable. <a [href]="file.url" target="_blank" rel="noopener">Open the PDF in a new tab</a>.</p>
+                </object>
+              </section>
+            }
+          } @else {
+            <p class="resource-status">This resource is listed in the catalog. Its file hasn’t been published yet.</p>
+          }
+        }
+      </article>
+      <aside class="detail-aside">
+        @if (item.articlePreview; as preview) {
+          <section class="article-preview" aria-label="Article preview">
+            <a [routerLink]="preview.href">
+              @if (preview.image) { <img [src]="preview.image" alt="" loading="lazy" (error)="replaceImage($event)"> }
+              <span class="eyebrow">Read the article</span>
+              <h2>{{ preview.title }}</h2>
+              @if (preview.date) { <time [attr.datetime]="preview.date">{{ preview.date | date:'mediumDate':'UTC' }}</time> }
+            </a>
+          </section>
+        }
+        @if (item.facts?.length) {
+          <section><h2>{{ kind === 'team' ? 'Profile' : 'Project facts' }}</h2>
+            <dl>@for (fact of item.facts; track fact.label) { <div><dt>{{ fact.label }}</dt><dd>{{ fact.value }}</dd></div> }</dl>
+          </section>
+        }
+        @if (kind !== 'services' && kind !== 'projects' && item.related?.length) {
+          <section><h2>More to explore</h2>
+            <ul>@for (link of item.related; track link.href) { <li><a [routerLink]="link.href">{{ link.title }}</a></li> }</ul>
+          </section>
+        }
+        @if (kind === 'projects') { <a [routerLink]="['/project', item.slug]" [queryParams]="{ view: 'map' }">View project map</a> }
+        @if (kind === 'services' || kind === 'projects' || kind === 'downloads') {
+          <section><h2>{{ kind === 'downloads' ? 'Resource enquiries' : 'Discuss your project' }}</h2><a class="button button--outline" href="/contact">Contact CEC Nepal</a></section>
+        }
+        <a [routerLink]="'/' + kind">Back to {{ collection.label.toLowerCase() }}</a>
+      </aside>
+      @if ((kind === 'services' || kind === 'projects') && item.related?.length) {
+        <section class="related-directory" aria-labelledby="related-directory-title">
+          <h2 id="related-directory-title">{{ kind === 'services' ? 'Related projects' : 'Related services' }}</h2>
+          <div class="directory-grid">
+            @for (link of item.related; track link.href) {
+              <article class="directory-card">
+                <a [routerLink]="link.href">
+                  <img class="directory-image" [src]="link.image || fallback" alt="" loading="lazy" (error)="replaceImage($event)">
+                  <div class="directory-copy">
+                    <h3>{{ link.title }}</h3>
+                    @if (link.meta) { <p class="directory-meta">{{ link.meta }}</p> }
+                  </div>
+                </a>
+              </article>
+            }
+          </div>
+        </section>
+      }
+    </div>
+    }
+  } @else {
+    <div class="wrap page-content"><a class="button button--outline" [routerLink]="'/' + kind">Back to {{ collection.label.toLowerCase() }}</a></div>
+  }
+</main>

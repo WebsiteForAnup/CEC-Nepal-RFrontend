@@ -1,0 +1,13 @@
+/* Homepage stylesheet entry point. Shared foundations load before section rules. */
+@import url("./styles/base.css");
+@import url("./styles/header.css");
+@import url("./styles/navbar.css");
+@import url("./styles/hero.css");
+@import url("./styles/news.css");
+@import url("./styles/services.css");
+@import url("./styles/about.css");
+@import url("./styles/expertise.css");
+@import url("./styles/counters.css");
+@import url("./styles/selected-work.css");
+@import url("./styles/hero-action.css");
+@import url("./styles/footer.css");

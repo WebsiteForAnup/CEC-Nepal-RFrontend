@@ -1,0 +1,29 @@
+.cec-home .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.cec-home .project-grid { display: grid; gap: 1rem; margin-top: 2rem; }
+
+.cec-home .project-grid { grid-template-columns: repeat(3, 1fr); }
+.cec-home .project-card a {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  height: 100%;
+  border: 1px solid var(--cec-border-default);
+  border-radius: .35rem;
+  overflow: hidden;
+  text-decoration: none;
+}
+.cec-home .project-card a:hover { border-color: var(--cec-background-navbar); }
+.cec-home .project-card a:hover h3 { text-decoration: underline; }
+.cec-home .project-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.cec-home .project-copy { display: flex; flex-direction: column; justify-content: end; gap: .35rem; padding: 1.25rem; min-height: 6rem; }
+.cec-home .project-copy p { color: var(--cec-background-navbar); font-size: .875rem; font-weight: 750; }
+
+@media (max-width: 700px) {
+  .cec-home .project-grid { grid-template-columns: 1fr; }
+  .cec-home .section-heading { flex-direction: column; align-items: start; }
+}

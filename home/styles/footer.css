@@ -1,0 +1,69 @@
+.cec-home .site-footer { background: var(--cec-background-navbar); color: white; padding-block: 2rem; }
+.cec-home .footer-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr 1.25fr;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+.cec-home .site-footer h2 { margin-block-end: .75rem; font-size: 1.25rem; letter-spacing: 0; }
+.cec-home .footer-brand { display: flex; align-items: center; gap: 1rem; }
+.cec-home .site-footer ul { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.cec-home .site-footer address { font-style: normal; }
+.cec-home .footer-inline-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+.cec-home .footer-layout .footer-inline-links { margin-top: .9rem; }
+.cec-home .site-footer a {
+  font-size: 1.125rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+  text-decoration-color: #ffffff70;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+.cec-home .site-footer a:is(:hover, :focus-visible) {
+  color: var(--cec-background-primary-subtle);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 2px;
+}
+.cec-home .footer-socials { margin-top: 1rem; padding-top: .75rem; border-top: 1px solid #ffffff55; }
+.cec-home .footer-socials a { display: inline-flex; align-items: center; gap: .6rem; min-height: 2rem; }
+.cec-home .footer-social-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+}
+.cec-home .footer-social-icon img { object-fit: contain; filter: brightness(0) invert(1); }
+.cec-home .footer-socials a:is(:hover, :focus-visible) .footer-social-icon { background: #ffffff20; border-color: white; }
+.cec-home .site-footer p { color: var(--cec-border-default); }
+.cec-home .footer-bottom { flex-wrap: wrap; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #ffffff55; }
+.cec-home .footer-office-status { display: inline-block; padding-inline: .45rem; border: 1px solid #ffffff55; border-radius: .25rem; font-size: .875rem; }
+
+.cec-home .footer-brand img {
+  flex-shrink: 0;
+  width: 5.25rem;
+  height: 5.25rem;
+  background: white;
+  border-radius: .375rem;
+  /* The source has wide transparent margins around the nearly square artwork. */
+  object-fit: cover;
+  object-position: 42% center;
+}
+
+.cec-home .footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.cec-home .site-footer :focus-visible { outline-color: white; }
+
+@media (max-width: 900px) {
+  .cec-home .footer-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 440px) {
+  .cec-home .footer-layout { grid-template-columns: 1fr; }
+}

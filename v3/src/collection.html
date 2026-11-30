@@ -1,0 +1,59 @@
+<main class="inner-page" [class.projects-index]="kind === 'projects'" [class.downloads-index]="kind === 'downloads'" [class.articles-index]="kind === 'articles'" id="main" tabindex="-1">
+  <section class="page-banner">
+    <div class="wrap">
+      <nav class="page-crumbs" aria-label="Breadcrumb"><a routerLink="/">Home</a><span>{{ collection.label }}</span></nav>
+      <h1>{{ collection.title }}</h1>
+      <p>{{ collection.summary }}</p>
+    </div>
+  </section>
+  <div class="wrap page-content">
+    <form class="page-filters" (submit)="filter($event, search.value, group.value, expertise.value)">
+      <label>Search <input type="search" name="q" [value]="query()" #search></label>
+      <label [hidden]="!categories.length">{{ kind === 'team' ? 'Team group' : 'Category' }}
+        <select name="category" #group [value]="category()">
+          <option value="">All</option>
+          @for (option of categories; track option.value) {
+            <option [value]="option.value" [selected]="option.value === category()">{{ option.label }}</option>
+          }
+        </select>
+      </label>
+      <label [hidden]="kind !== 'projects'">CEC service
+        <select name="service" #expertise [value]="service()">
+          <option value="">All services</option>
+          @for (option of serviceFilters; track option[0]) {
+            <option [value]="option[0]" [selected]="option[0] === service()">{{ option[1] }}</option>
+          }
+        </select>
+      </label>
+      <button class="button button--outline" type="submit">Apply filters</button>
+      @if (query() || category() || service()) { <a [routerLink]="[]" [queryParams]="{}">Clear filters</a> }
+    </form>
+    <div class="page-results">
+      <p class="page-count" aria-live="polite">{{ matches().length }} results</p>
+      @if (kind === 'projects') { <a [href]="mapHref()">View project map</a> }
+    </div>
+    <div class="directory-grid" [class.portrait-grid]="kind === 'team'">
+      @for (item of matches(); track item.slug) {
+        <article class="directory-card">
+          <a [routerLink]="[collection.path, item.slug]">
+            @if (item.image) {
+              <img class="directory-image" [src]="item.image" alt="" loading="lazy"
+                (error)="replaceImage($event)">
+            }
+            <div class="directory-copy">
+              @if (kind === 'downloads') { <svg class="resource-icon" width="32" height="36" viewBox="0 0 32 36" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 2h14l8 8v24H5zM19 2v8h8M10 18h12m-12 6h12"/></svg> }
+              @if (item.category) { <span class="eyebrow">{{ item.category }}</span> }
+              @if (item.date) { <time [attr.datetime]="item.date">{{ item.date | date:'mediumDate':'UTC' }}</time> }
+              <h2>{{ item.title }}</h2>
+              @if (item.meta) { <p class="directory-meta">{{ item.meta }}</p> }
+              @if (kind === 'downloads') { <span class="resource-availability">{{ item.file?.pdf ? 'PDF preview available' : item.file ? 'File available' : 'File not published' }}</span> }
+              @if (item.description) { <p>{{ item.description }}</p> }
+            </div>
+          </a>
+        </article>
+      } @empty {
+        <p>No matching {{ collection.label.toLowerCase() }}.</p>
+      }
+    </div>
+  </div>
+</main>

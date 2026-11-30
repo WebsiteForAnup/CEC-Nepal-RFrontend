@@ -1,0 +1,264 @@
+<header class="site-header" [class.is-scrolled]="scrolled()" (focusout)="onFocusOut($event)" #header>
+    <div class="header-layout">
+      <a class="brand" href="/" aria-label="CEC Nepal home">
+        <img [src]="company.assets.logoUrl" alt="" width="104" height="104">
+        <span><strong>{{ company.meta.shortName }}</strong><small>CLEAN ENERGY CONSULTANTS</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-controls="primary-nav" [attr.aria-expanded]="mobileOpen()" [hidden]="!compact()" (click)="toggleMobile()" #menuToggle>{{ mobileOpen() ? 'Close' : 'Menu' }} <span aria-hidden="true">{{ mobileOpen() ? '×' : '☰' }}</span></button>
+      <nav class="primary-nav" id="primary-nav" [hidden]="compact() && !mobileOpen()" #navigation aria-label="Main navigation">
+        <div class="nav-group">
+          <button class="nav-trigger" id="trigger-services" type="button" [attr.aria-expanded]="activeMenu() === 'services'" (click)="toggleMenu('services')" aria-controls="panel-services">Services <span class="nav-chevron-circle" aria-hidden="true"><img class="nav-chevron" src="icons/chevron-down.svg" alt="" width="12" height="12"></span></button>
+          <div class="nav-panel" id="panel-services" aria-labelledby="trigger-services" [hidden]="activeMenu() !== 'services'">
+            <div class="wrap mega-layout">
+              <div class="mega-controls" role="group" aria-label="Services categories">
+                <button type="button" aria-controls="services-category-1" [attr.aria-pressed]="category() === 'services-category-1'" (click)="category.set('services-category-1')">Plan &amp; investigate</button>
+                <button type="button" aria-controls="services-category-2" [attr.aria-pressed]="category() === 'services-category-2'" (click)="category.set('services-category-2')">Design &amp; deliver</button>
+                <button type="button" aria-controls="services-category-3" [attr.aria-pressed]="category() === 'services-category-3'" (click)="category.set('services-category-3')">Operate &amp; evolve</button>
+                <a href="/services">View overview</a>
+                <button class="nav-close" type="button" (click)="closeMenu(true)">Close ×</button>
+              </div>
+              <section class="mega-category" id="services-category-1" aria-label="Plan &amp; investigate" [hidden]="category() !== 'services-category-1'">
+                <p>Clarity before you commit.</p>
+                <ul class="mega-cards">
+                  @if (serviceBySlug['project-inception-analysis']; as item) { <li><a [href]="'/service/' + item.slug"><span><strong>{{ item.title }}</strong></span></a></li> }
+                  @if (serviceBySlug['feasibility-studies']; as item) { <li><a [href]="'/service/' + item.slug"><span><strong>{{ item.title }}</strong></span></a></li> }
+                  @if (serviceBySlug['survey-investigations']; as item) { <li><a [href]="'/service/' + item.slug"><span><strong>{{ item.title }}</strong></span></a></li> }
+                  @if (serviceBySlug['due-diligence-audit']; as item) { <li><a [href]="'/service/' + item.slug"><span><strong>{{ item.title }}</strong></span></a></li> }
+                </ul>
+              </section>
+              <section class="mega-category" id="services-category-2" aria-label="Design &amp; deliver" [hidden]="category() !== 'services-category-2'">
+                <p>Precision at every stage.</p>
+                <ul class="mega-cards">
+                  @if (serviceBySlug['detail-engineering-design']; as item) { <li><a [href]="'/service/' + item.slug"><span><strong>{{ item.title }}</strong></span></a></li> }
+                  @if (serviceBySlug['physical-modelling']; as item) { <li><a [href]="'/service/' + item.slug"><span><strong>{{ item.title }}</strong></span></a></li> }
+                  @if (serviceBySlug['tender-evaluations']; as item) { <li><a [href]="'/service/' + item.slug"><span><strong>{{ item.title }}</strong></span></a></li> }
+                  @if (serviceBySlug['construction-supervision']; as item) { <li><a [href]="'/service/' + item.slug"><span><strong>{{ item.title }}</strong></span></a></li> }
+                  @if (serviceBySlug['bill-verification']; as item) { <li><a [href]="'/service/' + item.slug"><span><strong>{{ item.title }}</strong></span></a></li> }
+                </ul>
+              </section>
+              <section class="mega-category" id="services-category-3" aria-label="Operate &amp; evolve" [hidden]="category() !== 'services-category-3'">
+                <p>Performance for the long term.</p>
+                <ul class="mega-cards">
+                  @if (serviceBySlug['testing-commissioning']; as item) { <li><a [href]="'/service/' + item.slug"><span><strong>{{ item.title }}</strong></span></a></li> }
+                  @if (serviceBySlug['repair-maintenance-rehabilitation']; as item) { <li><a [href]="'/service/' + item.slug"><span><strong>{{ item.title }}</strong></span></a></li> }
+                </ul>
+              </section>
+            </div>
+            <div class="mega-mobile">
+              <details name="services-category">
+                <summary>Plan &amp; investigate</summary>
+                <ul>
+                  @if (serviceBySlug['project-inception-analysis']; as item) { <li><a [href]="'/service/' + item.slug">{{ item.title }}</a></li> }
+                  @if (serviceBySlug['feasibility-studies']; as item) { <li><a [href]="'/service/' + item.slug">{{ item.title }}</a></li> }
+                  @if (serviceBySlug['survey-investigations']; as item) { <li><a [href]="'/service/' + item.slug">{{ item.title }}</a></li> }
+                  @if (serviceBySlug['due-diligence-audit']; as item) { <li><a [href]="'/service/' + item.slug">{{ item.title }}</a></li> }
+                </ul>
+              </details>
+              <details name="services-category">
+                <summary>Design &amp; deliver</summary>
+                <ul>
+                  @if (serviceBySlug['detail-engineering-design']; as item) { <li><a [href]="'/service/' + item.slug">{{ item.title }}</a></li> }
+                  @if (serviceBySlug['physical-modelling']; as item) { <li><a [href]="'/service/' + item.slug">{{ item.title }}</a></li> }
+                  @if (serviceBySlug['tender-evaluations']; as item) { <li><a [href]="'/service/' + item.slug">{{ item.title }}</a></li> }
+                  @if (serviceBySlug['construction-supervision']; as item) { <li><a [href]="'/service/' + item.slug">{{ item.title }}</a></li> }
+                  @if (serviceBySlug['bill-verification']; as item) { <li><a [href]="'/service/' + item.slug">{{ item.title }}</a></li> }
+                </ul>
+              </details>
+              <details name="services-category">
+                <summary>Operate &amp; evolve</summary>
+                <ul>
+                  @if (serviceBySlug['testing-commissioning']; as item) { <li><a [href]="'/service/' + item.slug">{{ item.title }}</a></li> }
+                  @if (serviceBySlug['repair-maintenance-rehabilitation']; as item) { <li><a [href]="'/service/' + item.slug">{{ item.title }}</a></li> }
+                </ul>
+              </details>
+              <a href="/services">View overview</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-trigger" id="trigger-projects" type="button" [attr.aria-expanded]="activeMenu() === 'projects'" (click)="toggleMenu('projects')" aria-controls="panel-projects">Projects <span class="nav-chevron-circle" aria-hidden="true"><img class="nav-chevron" src="icons/chevron-down.svg" alt="" width="12" height="12"></span></button>
+          <div class="nav-panel" id="panel-projects" aria-labelledby="trigger-projects" [hidden]="activeMenu() !== 'projects'">
+            <div class="wrap mega-layout">
+              <div class="mega-controls" role="group" aria-label="Projects categories">
+                <button type="button" aria-controls="projects-category-1" [attr.aria-pressed]="category() === 'projects-category-1'" (click)="category.set('projects-category-1')">By CEC service</button>
+                <button type="button" aria-controls="projects-category-2" [attr.aria-pressed]="category() === 'projects-category-2'" (click)="category.set('projects-category-2')">By project status</button>
+                <button type="button" aria-controls="projects-category-3" [attr.aria-pressed]="category() === 'projects-category-3'" (click)="category.set('projects-category-3')">Featured project</button>
+                <a href="/projects">View overview</a>
+                <button class="nav-close" type="button" (click)="closeMenu(true)">Close ×</button>
+              </div>
+              <section class="mega-category" id="projects-category-1" aria-label="By CEC service" [hidden]="category() !== 'projects-category-1'">
+                <ul class="mega-cards">
+                  <li><a href="/projects?service=feasibility-studies"><span><strong>Feasibility Study</strong></span></a></li>
+                  <li><a href="/projects?service=detail-engineering-design"><span><strong>Detail Engineering Design</strong></span></a></li>
+                  <li><a href="/projects?service=construction-supervision"><span><strong>Construction Supervision</strong></span></a></li>
+                  <li><a href="/projects?service=bill-verification"><span><strong>Bill Verification</strong></span></a></li>
+                  <li><a href="/projects?service=due-diligence-audit"><span><strong>Due Diligence Audit</strong></span></a></li>
+                </ul>
+              </section>
+              <section class="mega-category" id="projects-category-2" aria-label="By project status" [hidden]="category() !== 'projects-category-2'">
+                <ul class="mega-cards">
+                  @for (status of projectStatuses; track status.href) {
+                    <li><a [href]="status.href"><span><strong>{{ status.label }}</strong></span></a></li>
+                  }
+                </ul>
+              </section>
+              <section class="mega-category" id="projects-category-3" aria-label="Featured project" [hidden]="category() !== 'projects-category-3'">
+                <ul class="mega-cards">
+                  @if (projectBySlug['seti-khola-hydropower-project']; as item) { <li><a [href]="'/project/' + item.slug">@if (item.image_url) { <img [src]="item.image_url" alt="Seti Khola hydropower site" decoding="async" fetchpriority="low"> }<span><strong>{{ item.name }}</strong></span></a></li> }
+                </ul>
+              </section>
+            </div>
+            <div class="mega-mobile">
+              <details name="projects-category">
+                <summary>By CEC service</summary>
+                <ul>
+                  <li><a href="/projects?service=feasibility-studies">Feasibility Study</a></li>
+                  <li><a href="/projects?service=detail-engineering-design">Detail Engineering Design</a></li>
+                  <li><a href="/projects?service=construction-supervision">Construction Supervision</a></li>
+                  <li><a href="/projects?service=bill-verification">Bill Verification</a></li>
+                  <li><a href="/projects?service=due-diligence-audit">Due Diligence Audit</a></li>
+                </ul>
+              </details>
+              <details name="projects-category">
+                <summary>By project status</summary>
+                <ul>
+                  @for (status of projectStatuses; track status.href) {
+                    <li><a [href]="status.href">{{ status.label }}</a></li>
+                  }
+                </ul>
+              </details>
+              <details name="projects-category">
+                <summary>Featured project</summary>
+                <ul>
+                  @if (projectBySlug['seti-khola-hydropower-project']; as item) { <li><a [href]="'/project/' + item.slug">{{ item.name }}</a></li> }
+                </ul>
+              </details>
+              <a href="/projects">View overview</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-trigger" id="trigger-insights" type="button" [attr.aria-expanded]="activeMenu() === 'insights'" (click)="toggleMenu('insights')" aria-controls="panel-insights">Insights <span class="nav-chevron-circle" aria-hidden="true"><img class="nav-chevron" src="icons/chevron-down.svg" alt="" width="12" height="12"></span></button>
+          <div class="nav-panel" id="panel-insights" aria-labelledby="trigger-insights" [hidden]="activeMenu() !== 'insights'">
+            <div class="wrap mega-layout">
+              <div class="mega-controls" role="group" aria-label="Insights categories">
+                <button type="button" aria-controls="insights-category-1" [attr.aria-pressed]="category() === 'insights-category-1'" (click)="category.set('insights-category-1')">From the field</button>
+                <button type="button" aria-controls="insights-category-2" [attr.aria-pressed]="category() === 'insights-category-2'" (click)="category.set('insights-category-2')">Resources</button>
+                <a href="/news">View overview</a>
+                <button class="nav-close" type="button" (click)="closeMenu(true)">Close ×</button>
+              </div>
+              <section class="mega-category" id="insights-category-1" aria-label="From the field" [hidden]="category() !== 'insights-category-1'">
+                <ul class="mega-cards">
+                  @if (latestNews; as item) { <li><a [href]="'/news-event/' + item.slug"><span><strong>{{ item.title }}</strong></span></a></li> }
+                </ul>
+              </section>
+              <section class="mega-category" id="insights-category-2" aria-label="Resources" [hidden]="category() !== 'insights-category-2'">
+                <ul class="mega-cards">
+                  <li><a href="/articles"><span><strong>Articles</strong></span></a></li>
+                  <li><a href="/downloads"><span><strong>Downloads &amp; publications</strong></span></a></li>
+                  <li><a href="/galleries"><span><strong>Our work in pictures</strong></span></a></li>
+                  <li><a href="/news"><span><strong>All news &amp; events</strong></span></a></li>
+                </ul>
+              </section>
+            </div>
+            <div class="mega-mobile">
+              <details name="insights-category">
+                <summary>From the field</summary>
+                <ul>
+                  @if (latestNews; as item) { <li><a [href]="'/news-event/' + item.slug">{{ item.title }}</a></li> }
+                </ul>
+              </details>
+              <details name="insights-category">
+                <summary>Resources</summary>
+                <ul>
+                  <li><a href="/articles">Articles</a></li>
+                  <li><a href="/downloads">Downloads &amp; publications</a></li>
+                  <li><a href="/galleries">Our work in pictures</a></li>
+                  <li><a href="/news">All news &amp; events</a></li>
+                </ul>
+              </details>
+              <a href="/news">View overview</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-trigger" id="trigger-about" type="button" [attr.aria-expanded]="activeMenu() === 'about'" (click)="toggleMenu('about')" aria-controls="panel-about">About CEC <span class="nav-chevron-circle" aria-hidden="true"><img class="nav-chevron" src="icons/chevron-down.svg" alt="" width="12" height="12"></span></button>
+          <div class="nav-panel" id="panel-about" aria-labelledby="trigger-about" [hidden]="activeMenu() !== 'about'">
+            <div class="wrap mega-layout">
+              <div class="mega-controls" role="group" aria-label="About CEC categories">
+                <button type="button" aria-controls="about-category-1" [attr.aria-pressed]="category() === 'about-category-1'" (click)="category.set('about-category-1')">Who we are</button>
+                <button type="button" aria-controls="about-category-2" [attr.aria-pressed]="category() === 'about-category-2'" (click)="category.set('about-category-2')">People &amp; purpose</button>
+                <a href="/company">View overview</a>
+                <button class="nav-close" type="button" (click)="closeMenu(true)">Close ×</button>
+              </div>
+              <section class="mega-category" id="about-category-1" aria-label="Who we are" [hidden]="category() !== 'about-category-1'">
+                <ul class="mega-cards">
+                  <li><a href="/company"><span><strong>About CEC Nepal</strong></span></a></li>
+                  <li><a href="/contact"><span><strong>Offices &amp; contact</strong></span></a></li>
+                </ul>
+              </section>
+              <section class="mega-category" id="about-category-2" aria-label="People &amp; purpose" [hidden]="category() !== 'about-category-2'">
+                <ul class="mega-cards">
+                  <li><a href="/company#company-profile"><span><strong>Company profile</strong><small>Our mission, vision, and objectives.</small></span></a></li>
+                  <li><a href="/team"><span><strong>Our team</strong><small>The people behind the progress.</small></span></a></li>
+                  <li><a href="/careers"><span><strong>Careers</strong><small>Build your future with CEC.</small></span></a></li>
+                  <li><a href="/faq"><span><strong>FAQ</strong><small>Answers to common questions.</small></span></a></li>
+                </ul>
+              </section>
+            </div>
+            <div class="mega-mobile">
+              <details name="about-category">
+                <summary>Who we are</summary>
+                <ul>
+                  <li><a href="/company">About CEC Nepal</a></li>
+                  <li><a href="/contact">Offices &amp; contact</a></li>
+                </ul>
+              </details>
+              <details name="about-category">
+                <summary>People &amp; purpose</summary>
+                <ul>
+                  <li><a href="/company#company-profile">Company profile</a></li>
+                  <li><a href="/team">Our team</a></li>
+                  <li><a href="/careers">Careers</a></li>
+                  <li><a href="/faq">FAQ</a></li>
+                </ul>
+              </details>
+              <a href="/company">View overview</a>
+            </div>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button class="nav-trigger" id="trigger-demo" type="button" [attr.aria-expanded]="activeMenu() === 'demo'" (click)="toggleMenu('demo')" aria-controls="panel-demo">Demo <span class="nav-chevron-circle" aria-hidden="true"><img class="nav-chevron" src="icons/chevron-down.svg" alt="" width="12" height="12"></span></button>
+          <div class="nav-panel" id="panel-demo" aria-labelledby="trigger-demo" [hidden]="activeMenu() !== 'demo'">
+            <div class="wrap mega-layout">
+              <div class="mega-controls" role="group" aria-label="Demo categories">
+                <button type="button" aria-controls="demo-category-1" [attr.aria-pressed]="category() === 'demo-category-1'" (click)="category.set('demo-category-1')">Services</button>
+                <button type="button" aria-controls="demo-category-2" [attr.aria-pressed]="category() === 'demo-category-2'" (click)="category.set('demo-category-2')">Projects</button>
+                <button class="nav-close" type="button" (click)="closeMenu(true)">Close ×</button>
+              </div>
+              <ul class="mega-cards" id="demo-category-1" aria-label="Services" [hidden]="category() !== 'demo-category-1'">
+                @if (serviceBySlug['feasibility-studies']; as item) { <li><a [href]="'/service/' + item.slug">@if (item.image) { <img [src]="item.image" alt="" decoding="async" fetchpriority="low"> }<span><strong>{{ item.title }}</strong><small>{{ item.description }}</small></span></a></li> }
+                @if (serviceBySlug['detail-engineering-design']; as item) { <li><a [href]="'/service/' + item.slug">@if (item.image) { <img [src]="item.image" alt="" decoding="async" fetchpriority="low"> }<span><strong>{{ item.title }}</strong><small>{{ item.description }}</small></span></a></li> }
+              </ul>
+              <ul class="mega-cards" id="demo-category-2" aria-label="Projects" [hidden]="category() !== 'demo-category-2'">
+                @if (projectBySlug['seti-khola-hydropower-project']; as item) { <li><a [href]="'/project/' + item.slug">@if (item.image_url) { <img [src]="item.image_url" alt="" decoding="async" fetchpriority="low"> }<span><strong>{{ item.name }}</strong><small>{{ item.capacity }}</small></span></a></li> }
+                @if (projectBySlug['kabeli-b-hep']; as item) { <li><a [href]="'/project/' + item.slug">@if (item.image_url) { <img [src]="item.image_url" alt="" decoding="async" fetchpriority="low"> }<span><strong>{{ item.name }}</strong><small>{{ item.capacity }}</small></span></a></li> }
+              </ul>
+            </div>
+            <div class="mega-mobile">
+              <details name="demo-category"><summary>Services</summary><ul>
+                @if (serviceBySlug['feasibility-studies']; as item) { <li><a [href]="'/service/' + item.slug">{{ item.title }}</a></li> }
+                @if (serviceBySlug['detail-engineering-design']; as item) { <li><a [href]="'/service/' + item.slug">{{ item.title }}</a></li> }
+              </ul></details>
+              <details name="demo-category"><summary>Projects</summary><ul>
+                @if (projectBySlug['seti-khola-hydropower-project']; as item) { <li><a [href]="'/project/' + item.slug">{{ item.name }}</a></li> }
+                @if (projectBySlug['kabeli-b-hep']; as item) { <li><a [href]="'/project/' + item.slug">{{ item.name }}</a></li> }
+              </ul></details>
+            </div>
+          </div>
+        </div>
+        <a class="button nav-contact" href="/contact">Contact us</a>
+      </nav>
+    </div>
+  </header>
+  <button class="nav-backdrop" type="button" aria-label="Dismiss navigation panel" tabindex="-1" [hidden]="!activeMenu()" (click)="closeMenu(true)" #backdrop></button>
