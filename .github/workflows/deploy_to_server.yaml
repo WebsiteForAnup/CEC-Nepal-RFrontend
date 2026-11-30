@@ -14,34 +14,20 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: "20"
+          node-version: "24"
 
-      - name: Install Dependencies
-        run: npm install --legacy-peer-deps
+      - name: Install V3 Dependencies
+        run: npm --prefix v3 ci --include=dev
 
       - name: Build
         run: npm --prefix v3 run build
-        env:
-          VITE_NEON_AUTH_URL: ${{ vars.VITE_NEON_AUTH_URL }}
-          VITE_NEON_DATA_API_URL: ${{ vars.VITE_NEON_DATA_API_URL }}
-          VITE_B2_APPLICATION_KEY_ID: ${{ vars.VITE_B2_APPLICATION_KEY_ID }}
-          VITE_B2_APPLICATION_KEY: ${{ vars.VITE_B2_APPLICATION_KEY }}
-          VITE_B2_BUCKET_NAME: ${{ vars.VITE_B2_BUCKET_NAME }}
-          VITE_B2_ENDPOINT_URL: ${{ vars.VITE_B2_ENDPOINT_URL }}
-          VITE_B2_BUCKET_ID: ${{ vars.VITE_B2_BUCKET_ID }}
-          B2_APPLICATION_KEY_ID: ${{ vars.B2_APPLICATION_KEY_ID }}
-          B2_APPLICATION_KEY: ${{ vars.B2_APPLICATION_KEY }}
-          B2_BUCKET_NAME: ${{ vars.B2_BUCKET_NAME }}
-          B2_ENDPOINT_URL: ${{ vars.B2_ENDPOINT_URL }}
-          B2_BUCKET_ID: ${{ vars.B2_BUCKET_ID }}
-          DATABASE_URL: ${{ vars.DATABASE_URL }}
 
       - name: Deploy to Server
         uses: easingthemes/ssh-deploy@main
         env:
           SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
           ARGS: "-rltgoDzvO"
-          SOURCE: "docs/"
+          SOURCE: "v3/dist/cec/browser/"
           REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
           REMOTE_USER: ${{ secrets.REMOTE_USER }}
           TARGET: "/home/anupadkh/deploy/cec/docs"
