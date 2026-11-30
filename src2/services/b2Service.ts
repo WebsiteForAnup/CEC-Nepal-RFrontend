@@ -151,6 +151,9 @@ export async function uploadToB2(
   folder = 'uploads',
   onProgress?: B2ProgressCallback
 ): Promise<B2UploadResult> {
+  if (import.meta.env.VITE_V3_ADMIN_EMBEDDED) {
+    throw new Error('Media uploads require a server-side storage integration in V3.');
+  }
   if (!KEY_ID || !APP_KEY || !BUCKET_ID) {
     throw new Error(
       'Backblaze B2 credentials not configured. ' +

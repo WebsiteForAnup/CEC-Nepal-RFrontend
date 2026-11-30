@@ -6,8 +6,8 @@
     "start": "ng serve",
     "build": "ng build",
     "typecheck": "ngc --noEmit -p tsconfig.json",
-    "prestart": "node prepare-assets.mjs",
-    "prebuild": "node prepare-assets.mjs"
+    "prestart": "npm --prefix .. run build:admin:v3 && node prepare-assets.mjs",
+    "prebuild": "npm --prefix .. run build:admin:v3 && node prepare-assets.mjs"
   },
   "dependencies": {
     "@angular/common": "^21.2.0",

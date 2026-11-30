@@ -25,7 +25,8 @@
     "dev:ts": "cross-env APP_ENV=ts vite",
     "build:js": "cross-env APP_ENV=js cross-env BUILD_PATH='./docs' vite build",
     "build:ts": "cross-env APP_ENV=ts cross-env BUILD_PATH='./docs' vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:admin:v3": "cross-env APP_ENV=ts V3_ADMIN=1 BUILD_PATH=./v3/.admin-build vite build"
   },
   "devDependencies": {
     "@types/leaflet": "^1.9.21",

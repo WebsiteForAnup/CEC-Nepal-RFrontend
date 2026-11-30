@@ -16,11 +16,17 @@ jobs:
         with:
           node-version: "24"
 
+      - name: Install TypeScript Admin Dependencies
+        run: npm ci --include=dev
+
       - name: Install V3 Dependencies
         run: npm --prefix v3 ci --include=dev
 
       - name: Build
         run: npm --prefix v3 run build
+        env:
+          VITE_NEON_AUTH_URL: ${{ vars.VITE_NEON_AUTH_URL }}
+          VITE_NEON_DATA_API_URL: ${{ vars.VITE_NEON_DATA_API_URL }}
 
       - name: Deploy to Server
         uses: easingthemes/ssh-deploy@main

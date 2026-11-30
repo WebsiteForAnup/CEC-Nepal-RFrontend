@@ -59,6 +59,8 @@ await Promise.all(
     copy(prototype, name),
   ),
 );
+await copy(new URL("../public/", import.meta.url), "terms.html");
+
 for (const asset of assetPaths) {
   const exists = await stat(new URL(asset, publicAssets)).catch((error) => {
     if (error.code === "ENOENT") return null;

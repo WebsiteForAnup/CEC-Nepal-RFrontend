@@ -274,3 +274,8 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+
+.cec-home .legal-document { max-width: 75ch; }
+.cec-home .legal-document :is(h2, h3) { margin-block: 1.65rem .65rem; font-size: 1.25rem; }
+.cec-home .legal-document :is(p, ul, ol) + :is(p, ul, ol) { margin-block-start: .85rem; }
+.cec-home .legal-document a { overflow-wrap: anywhere; }

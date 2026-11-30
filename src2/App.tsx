@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import styles from './App.module.css';
 import Home from './pages/Home';
 import NewsEventDetail from './pages/NewsEventDetail';
@@ -34,6 +34,15 @@ import { Link } from 'react-router-dom';
 function AppContent(): React.ReactElement {
   // Scroll to top on route changes
   useScrollToTop();
+  const { pathname, search, hash } = useLocation();
+  const leavingAdmin = import.meta.env.VITE_V3_ADMIN_EMBEDDED &&
+    !/^\/(admin|auth|account)(?:\/|$)/.test(pathname);
+
+  React.useEffect(() => {
+    if (leavingAdmin) window.location.replace(window.location.origin + pathname + search + hash);
+  }, [leavingAdmin, pathname, search, hash]);
+
+  if (leavingAdmin) return <p role="status">Returning to the website…</p>;
 
   return (
     <div className={styles.app}>
@@ -89,6 +98,7 @@ function AppContent(): React.ReactElement {
         <Route path="/team" element={<TeamPage />} />
         <Route path="/careers" element={<Careers />} />
         <Route path="/auth/:pathname" element={<Auth />} />
+        <Route path="/admin" element={<Navigate to="/admin/news" replace />} />
         <Route path="/account/" element={<Account />} />
         <Route path="/admin/news" element={<ListNews />} />
         <Route path="/admin/news/create" element={<CreateNews />} />

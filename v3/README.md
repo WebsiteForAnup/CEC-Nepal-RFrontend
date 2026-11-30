@@ -19,7 +19,7 @@ npm --prefix v3 start
 ```
 
 Open `http://localhost:4200/`. The V3 pages and their assets work locally.
-For the project map, careers, FAQ, legal pages and account features,
+For the project map, careers and FAQ,
 also start the v2 production preview on port 3001. Set `V2_ORIGIN` before
 starting Angular if v2 runs on a different origin.
 
@@ -42,3 +42,17 @@ and direct visits to detail URLs. Forward the exceptions listed in
 The project directory and contact URLs with `view=map` as the first query parameter use v2’s existing
 interactive maps. Individual project map URLs render in V3 using the shared reference geography. Production hosting must apply those routing rules on the
 same origin.
+
+## TypeScript administration
+
+V3 packages the same TypeScript admin used by the root build. Install root
+dependencies with `npm ci` before starting or building V3. The admin opens
+at `/admin` and uses the existing `/auth/*` and `/account` routes. Set
+`VITE_NEON_AUTH_URL` and `VITE_NEON_DATA_API_URL` in the process environment
+before building. The deployment workflow reads these from GitHub Actions
+variables. Neon must allow the deployed site's origin.
+
+Serve `staff-assets/staff.html` for the admin, auth and account routes, and
+serve `/staff-assets/` directly from the browser build. The included Nginx
+configs implement these rules. Media uploads require a server-side storage
+integration. The V3 build packages only the public Neon URLs.

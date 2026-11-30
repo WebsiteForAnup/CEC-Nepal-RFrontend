@@ -1,5 +1,7 @@
 import { afterNextRender, Component, DestroyRef, inject, signal } from '@angular/core';
 
+import { RouterLink } from '@angular/router';
+
 import { officeMap, publicContent, quickLinks, services } from './public-content';
 
 const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -29,6 +31,7 @@ const nepalClock = new Intl.DateTimeFormat('en', {
 
 @Component({
   selector: 'cec-footer',
+  imports: [RouterLink],
   templateUrl: './footer.html',
 })
 export class SiteFooter {

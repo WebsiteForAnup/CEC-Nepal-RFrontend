@@ -25,6 +25,11 @@
                   "styles/**",
                   "fonts/*.woff2"
                 ]
+              },
+              {
+                "glob": "**/*",
+                "input": ".admin-build",
+                "output": "/staff-assets/"
               }
             ],
             "styles": [

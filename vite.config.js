@@ -86,14 +86,24 @@ function b2ProxyPlugin() {
 export default defineConfig(() => {
   // Determine if we are running the JS (src) or TS (src2) version
   const isTypeScript = process.env.APP_ENV === 'ts';
+  const isV3Admin = isTypeScript && process.env.V3_ADMIN === '1';
   const isV2 = process.env.APP_ENV === 'v2';
   const targetDir = isV2 ? 'v2' : isTypeScript ? 'src2' : 'src';
   const outDir = process.env.BUILD_PATH || (isV2 ? './dist/v2' : './docs');
 
   return {
     root: targetDir,
-    publicDir: path.resolve(__dirname, 'public'),
-    envDir: path.resolve(__dirname),
+    base: isV3Admin ? '/staff-assets/' : '/',
+    publicDir: isV3Admin ? false : path.resolve(__dirname, 'public'),
+    envDir: isV3Admin ? false : path.resolve(__dirname),
+    ...(isV3Admin && {
+      envPrefix: [],
+      define: {
+        'import.meta.env.VITE_NEON_AUTH_URL': JSON.stringify(process.env.VITE_NEON_AUTH_URL || ''),
+        'import.meta.env.VITE_NEON_DATA_API_URL': JSON.stringify(process.env.VITE_NEON_DATA_API_URL || ''),
+        'import.meta.env.VITE_V3_ADMIN_EMBEDDED': 'true',
+      },
+    }),
     plugins: [react(), b2ProxyPlugin()],
     resolve: {
       alias: {
@@ -103,6 +113,7 @@ export default defineConfig(() => {
     build: {
       outDir: path.resolve(__dirname, outDir),
       emptyOutDir: true,
+      ...(isV3Admin && { rollupOptions: { input: path.resolve(__dirname, targetDir, 'staff.html') } }),
     },
     server: {
       port: isV2 ? 3001 : 3000,

@@ -47,6 +47,16 @@ export const routes: Routes = [
     loadComponent: () => import("./contact").then((m) => m.ContactPage),
   },
   {
+    path: "privacy",
+    title: "Privacy Policy | CEC Nepal",
+    loadComponent: () => import("./legal").then((m) => m.LegalPage),
+  },
+  {
+    path: "terms",
+    title: "Terms of Service | CEC Nepal",
+    loadComponent: () => import("./legal").then((m) => m.LegalPage),
+  },
+  {
     path: "**",
     title: "Page not found | CEC Nepal",
     loadComponent: () => import("./not-found").then((m) => m.NotFoundPage),
